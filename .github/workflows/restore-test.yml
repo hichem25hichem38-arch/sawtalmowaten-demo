@@ -27,14 +27,9 @@ jobs:
         env:
           BACKUP_ACCOUNTS_PASSPHRASE: ${{ secrets.BACKUP_ACCOUNTS_PASSPHRASE }}
         run: |
-          backup_dir="${{ steps.backup.outputs.dir }}"
-          if [ -f "$backup_dir/accounts-encrypted.json" ]; then
-            if [ -z "$BACKUP_ACCOUNTS_PASSPHRASE" ]; then
-              echo "BACKUP_ACCOUNTS_PASSPHRASE secret is required for backups with accounts" >&2
-              exit 1
-            fi
-          else
-            echo "No accounts-encrypted.json in backup; skipping secret check (data-only fixture)"
+          if [ -f "${{ steps.backup.outputs.dir }}/accounts-encrypted.json" ] && [ -z "$BACKUP_ACCOUNTS_PASSPHRASE" ]; then
+            echo "BACKUP_ACCOUNTS_PASSPHRASE secret is required for backups with accounts" >&2
+            exit 1
           fi
       - name: Restore test
         env:
