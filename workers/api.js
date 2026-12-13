@@ -2061,15 +2061,22 @@ async function runAutoBackup(env) {
   try {
     const payload = await buildBackupBody(env);
     const key = AUTO_BACKUP_PREFIX + 'sawt-backup-' + payload.exportedAt.slice(0, 10) + '-' + now + '.json';
+    const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload.body));
+    const hashHex = Array.from(new Uint8Array(hashBuffer)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
     await env.FILES.put(key, payload.body, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' }
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { sha256: hashHex }
     });
-    await bumpFileEstimate(env, payload.body.length, 1);
+    await env.FILES.put(key + '.sha256', hashHex + '  ' + key.split('/').pop() + '\n', {
+      httpMetadata: { contentType: 'text/plain; charset=utf-8' }
+    });
+    await bumpFileEstimate(env, payload.body.length + hashHex.length + 16, 2);
 
     const list = await listAutoBackups(env);
     const extra = list.slice(AUTO_BACKUP_KEEP);
     for (const item of extra) {
       await env.FILES.delete(item.key);
+      await env.FILES.delete(item.key + '.sha256');
       await bumpFileEstimate(env, -item.size, -1);
     }
     return { key: key, counts: payload.counts, pruned: extra.length };
