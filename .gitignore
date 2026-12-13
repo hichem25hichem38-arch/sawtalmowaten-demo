@@ -8,11 +8,7 @@ dist/
 .server.log
 .server.pid
 data/
-# site/ and backups/ needed for restore-test CI
-# site/
-# backups/
 .auth-secret
-# backups/
 .demo-reset-token
 .demo-reset-token-production
 vapid-keys.json
