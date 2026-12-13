@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل الزائر — النسخة التجريبية | صوت المواطن</title>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="صوت المواطن">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:title" content="دليل الزائر — النسخة التجريبية | صوت المواطن">
+  <meta property="og:description" content="الحسابات الجاهزة، وزر الدخول كزائر تجريبي، وقواعد التجربة: 3 طلبات يوميًا لكل حساب، و5 أيام لكل حساب جديد.">
+  <meta property="og:url" content="https://SITE_HOST/guide">
+  <meta property="og:image" content="https://SITE_HOST/icons/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="مبنى المصلحة وحي سكني، وهاتف يعرض موقع المشكلة على الخريطة">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="دليل الزائر — النسخة التجريبية | صوت المواطن">
+  <meta name="twitter:description" content="كيف تجرّب المنصة: الحسابات الجاهزة وقواعد التجربة.">
+  <meta name="twitter:image" content="https://SITE_HOST/icons/og-cover.jpg">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#1A5276; --primary-light:#2E86C1; --primary-deep:#123A55;
+      --gold:#C9A227; --success:#1E8449; --danger:#C0392B; --warning:#CA6F1E;
+      --bg:#F4F6F9; --surface:#FFFFFF; --text:#1C2833; --muted:#566573; --border:#D5D8DC;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Cairo','Tajawal','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);
+      line-height:1.85;font-size:15px;padding-bottom:calc(var(--demo-banner-h,0px) + 20px);
+    }
+    .wrap{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+    header{
+      background:linear-gradient(160deg,var(--primary-deep),var(--primary) 55%,var(--primary-light));
+      color:#fff;border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;
+      box-shadow:0 10px 30px rgba(18,58,85,.25)
+    }
+    header::after{content:"⚖";position:absolute;font-size:10rem;opacity:.08;bottom:-40px;inset-inline-start:-10px}
+    header .emb{
+      width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.15);
+      border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
+      font-size:1.6rem;margin-bottom:12px
+    }
+    header h1{font-size:1.5rem;font-weight:900;line-height:1.45}
+    header p{opacity:.9;font-size:.9rem;margin-top:4px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 2px 8px rgba(28,40,51,.05)}
+    .card h2{font-size:1.05rem;font-weight:900;color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .card h3{font-size:.95rem;font-weight:800;margin:14px 0 6px;color:var(--primary-deep)}
+    .alert{background:#FEF3C7;border:1.5px solid var(--gold);border-radius:16px;padding:16px 18px;margin-top:16px}
+    .alert b{display:block;font-size:1rem;color:#92400E;margin-bottom:4px}
+    .alert p{font-size:.9rem;color:#7C2D12}
+    .alert strong{background:rgba(201,162,39,.25);padding:0 4px;border-radius:4px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+    .portal{display:block;text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--bg);transition:.15s}
+    .portal:hover{border-color:var(--primary-light);transform:translateY(-2px);box-shadow:0 6px 16px rgba(26,82,118,.12)}
+    .portal .ico{font-size:1.6rem;line-height:1}
+    .portal b{display:block;margin-top:6px;font-size:.92rem;color:var(--primary)}
+    .portal small{color:var(--muted);font-size:.75rem;direction:ltr;display:block}
+    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.88rem}
+    th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--border)}
+    th{background:var(--bg);font-size:.78rem;color:var(--muted);font-weight:800}
+    code{background:#EAF1F7;border:1px solid #CFE0EE;border-radius:6px;padding:1px 6px;font-size:.85em;direction:ltr;display:inline-block}
+    .pass{font-weight:900;color:var(--primary)}
+    ol,ul{padding-inline-start:22px}
+    li{margin:5px 0}
+    .note{font-size:.82rem;color:var(--muted)}
+    .tag{display:inline-block;background:rgba(192,57,43,.1);color:var(--danger);border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:800}
+    .steps li{margin:8px 0}
+    .steps b{color:var(--primary-deep)}
+    footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:22px}
+    footer a{color:var(--primary-light);text-decoration:none;font-weight:700}
+    @media(max-width:640px){
+      .grid{grid-template-columns:1fr}
+      header h1{font-size:1.25rem}
+      .wrap{padding:12px 12px 32px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="emb">🧪</div>
+    <h1>دليل الزائر — النسخة التجريبية</h1>
+    <p>صوت المواطن · المصلحة — جرّب المنصة كاملة في خمس دقائق</p>
+  </header>
+
+  <div class="alert">
+    <b>⚠️ اقرأ هذا أولًا</b>
+    <p>
+      هذه <strong>نسخة تجريبية للعرض فقط</strong>. كل البيانات وهمية (أسماء، حسابات، طلبات، صور) ولا تصل إلى المصلحة مطلقًا،
+      و<strong>تُمسح كلها عند التصفير</strong> — قد يحدث في أي لحظة وبلا إشعار.
+      لا تُدخل بيانات حقيقية ولا صورًا شخصية.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🚪 البوابات الثلاث</h2>
+    <p class="note">لكل بوابة رابطها وحسابها. الحساب الذي ترفضه بوابة يخصّ بوابة أخرى.</p>
+    <div class="grid">
+      <a class="portal" href="/citizen">
+        <span class="ico">🧑</span>
+        <b>بوابة المواطن</b>
+        <small>/citizen</small>
+        <span class="note">تقديم الطلب ومتابعته</span>
+      </a>
+      <a class="portal" href="/employee">
+        <span class="ico">🔧</span>
+        <b>بوابة الموظفين</b>
+        <small>/employee</small>
+        <span class="note">قبول الطلبات وإنجازها</span>
+      </a>
+      <a class="portal" href="/">
+        <span class="ico">🏛️</span>
+        <b>بوابة الإدارة</b>
+        <small>/</small>
+        <span class="note">الإشراف والتقارير</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 الدخول</h2>
+    <p>كل الحسابات التجريبية بكلمة المرور نفسها: <span class="pass">123456</span></p>
+    <table>
+      <thead>
+        <tr><th>الحساب</th><th>البوابة</th><th>ماذا يمثّل</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>citizen</code></td><td><a href="/citizen">/citizen</a></td><td>المواطن / رئيس الحي</td></tr>
+        <tr><td><code>tech</code></td><td><a href="/employee">/employee</a></td><td>رئيس مصلحة الطرقات</td></tr>
+        <tr><td><code>mayor</code></td><td><a href="/employee">/employee</a></td><td>مدير المصلحة</td></tr>
+      </tbody>
+    </table>
+    <p class="note">اكتب اسم المستخدم وكلمة المرور في شاشة الدخول ثم اضغط «تسجيل الدخول».</p>
+    <p class="note">أسهل طريق: افتح <a href="/citizen">بوابة المواطن</a> واضغط <b>«🧪 الدخول كزائر تجريبي»</b> — يحصل الزائر على حساب خاص به بضغطة واحدة، بحصة اليوم الخاصة به.</p>
+  </div>
+
+  <div class="card">
+    <h2>🧪 قواعد التجربة</h2>
+    <ul>
+      <li><b>رئيس الحي:</b> 3 طلبات في اليوم لكل حساب، لمدة <b>5 أيام</b> من إنشاء الحساب؛ بعدها تُقفل الطلبات الجديدة، ويكفي إنشاء حساب جديد لبدء تجربة جديدة.</li>
+      <li><b>زائر تجريبي:</b> زر واحد في بوابة المواطن ينشئ حسابًا خاصًا بكل زائر، فلا يتقاسم الزوّار حصة اليوم. الطلب الذي يرسله يظهر للموظفين كالتجربة الحقيقية.</li>
+      <li><b>حساب جديد:</b> متاح في بوابة المواطن (رئيس حي) وفي بوابة الموظفين (موظف مرتبط بمصلحة من قائمة المصالح)، ويُعتمد فورًا في النسخة التجريبية.</li>
+      <li>الحسابات الجاهزة أدناه (mayor وtech وcitizen) لا تنتهي مدتها: تبقى صالحة حتى تصفير النسخة التجريبية.</li>
+      <li>الدخول باسم مدير النظام محجوز لمالك النسخة التجريبية وحده.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🧭 التنقّل داخل البوابات</h2>
+    <h3>بوابة المواطن</h3>
+    <ul>
+      <li><b>🏠 الرئيسية</b> — ملخّص طلباتك.</li>
+      <li><b>📝 شكوى جديدة</b> — هنا تجرّب الإرسال.</li>
+      <li><b>📋 شكواي</b> — كل ما أرسلته وحالة كل طلب.</li>
+      <li><b>🔔 الإشعارات</b> — ردود المصلحة وقراراتها.</li>
+    </ul>
+    <h3>بوابة الموظفين</h3>
+    <ul>
+      <li><b>📊 لوحة التحكم</b> — أرقام سريعة وآخر الطلبات.</li>
+      <li><b>📋 الطلبات</b> — كل الطلبات، أو الموجّهة إليك لحساب <code>tech</code>؛ اضغط أي طلب لفتحه.</li>
+      <li><b>🔔 الإشعارات</b>.</li>
+    </ul>
+    <h3>بوابة الإدارة</h3>
+    <p class="note">قائمة جانبية: لوحة التحكم · شكوى جديدة · قائمة الشكاوى · التقارير · المستخدمون · طلبات رؤساء الأحياء · الأرشيف المحلي · الإعدادات.</p>
+  </div>
+
+  <div class="card">
+    <h2>📝 جرّب إرسال طلب</h2>
+    <ol class="steps">
+      <li>ادخل بوابة المواطن بحساب <code>citizen</code>.</li>
+      <li>اضغط <b>«📝 شكوى جديدة»</b>.</li>
+      <li><b>نوع المشكلة</b> — اختر نوعًا (ماء، طرقات…). الأولوية اختيارية.</li>
+      <li><b>وصف المشكلة</b> — 15 حرفًا على الأقل.</li>
+      <li><b>الحي</b> — مقفل لأن الحساب مسجّل بحيّه.</li>
+      <li><b>📍 الموقع</b> — اضغط زر تحديد الموقع أو أدخل الإحداثيات. <span class="tag">إلزامي</span></li>
+      <li><b>📷 صورة المشكلة</b> — الإرفاق إلزامي، وتُضغط الصورة تلقائيًا. <span class="tag">إلزامي</span></li>
+      <li>اضغط <b>«إرسال الشكوى إلى المصلحة»</b>.</li>
+    </ol>
+    <p class="note" style="margin-top:8px">
+      النتيجة: رقم مرجعي بصيغة <code>OB-YYYY-NNNNN</code> يُصدره الخادم (لا يتكرر بين زائرين)،
+      ويظهر الطلب في «📋 شكواي» بحالة «جديدة».
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>⛔ لماذا قد يُرفض الطلب؟</h2>
+    <ul>
+      <li><b>«يرجى إرفاق صورة للمشكلة»</b> أو <b>«يرجى تحديد الموقع الجغرافي»</b> — حقل ناقص؛ أكمله وأعد الإرسال.</li>
+      <li><b>«بلغت حصة اليوم»</b> أو نافذة <b>«⛔ رُفض تقديم الطلب»</b> — القاعدة الحقيقية مفعّلة:
+        <b>3 طلبات في اليوم لكل حي</b> خلال 5 أيام من إنشاء الحساب. تُحذف المحاولة الزائدة من جهازك؛ جرّب غدًا أو أنشئ حسابًا جديدًا.</li>
+      <li><b>تغيير كلمة المرور غير متاح في النسخة التجريبية</b> — الحسابات مشتركة بين كل الزوار.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔁 أين يذهب الطلب بعد الإرسال</h2>
+    <p>لتكملة الرحلة كما في الواقع: سجّل الخروج (أو افتح نافذة خاصة) ثم:</p>
+    <ol class="steps">
+      <li>ادخل بوابة الموظفين بحساب <code>mayor</code> ← <b>📋 الطلبات</b> ← افتح طلبك ← اقبله ووجّهه إلى مصلحة.</li>
+      <li>ادخل بحساب <code>tech</code> لتجده «قيد المعالجة» ← أنجزه مع وصف الحل وصورته.</li>
+      <li>عد إلى <code>mayor</code> لمصادقة الحل.</li>
+    </ol>
+    <p class="note">كل خطوة تولّد إشعارًا يظهر في بوابة المواطن.</p>
+  </div>
+
+  <footer>
+    <a href="/citizen">بوابة المواطن</a> · <a href="/employee">بوابة الموظفين</a> · <a href="/">بوابة الإدارة</a>
+    <div style="margin-top:8px">🧪 نسخة تجريبية — البيانات وهمية وتُمسح عند التصفير</div>
+  </footer>
+
+</div>
+</body>
+</html>

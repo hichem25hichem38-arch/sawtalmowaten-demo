@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الموظفين — صوت المواطن | المصلحة</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صوت المواطن">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="بوابة الموظفين — صوت المواطن">
+<meta property="og:description" content="لوحة مدير المصلحة لاستقبال الطلبات وتوجيهها إلى المصالح، ولوحة رؤساء المصالح لإنجازها وإرفاق صورة الحل.">
+<meta property="og:url" content="https://site-skeo79.freebuff.site/employee">
+<meta property="og:image" content="https://site-skeo79.freebuff.site/icons/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مبنى المصلحة وحي سكني، وهاتف يعرض موقع المشكلة على الخريطة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بوابة الموظفين — صوت المواطن">
+<meta name="twitter:description" content="استقبال الطلبات وتوجيهها إلى المصالح، وإنجازها وإرفاق صورة الحل.">
+<meta name="twitter:image" content="https://site-skeo79.freebuff.site/icons/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css?v=4">
+<link rel="manifest" href="/app-employee.webmanifest">
+<script src="assets/js/push-client.js?v=1" defer></script>
+<meta name="theme-color" content="#1a5276">
+<link rel="apple-touch-icon" href="/icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صوت الموظف">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- ═════════ تسجيل دخول الموظفين ═════════ -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-card">
+    <aside class="brand">
+      <div class="emb">🗂️</div>
+      <h1>صوت المواطن</h1>
+      <p>بوابة الموظفين: لوحة مدير المصلحة لاستقبال الطلبات وتوجيهها إلى المصالح، ولوحة رؤساء المصالح لإنجازها وإرفاق صورة الحل.</p>
+      <ul class="brand-list">
+        <li><span>🏛️</span><span>مدير المصلحة: قبول أو رفض الطلب، تعيين المصلحة ورئيسها</span></li>
+        <li><span>🔧</span><span>رئيس المصلحة: معالجة الطلب وإرفاق صورة الحل</span></li>
+        <li><span>🔁</span><span>مراجعة الحل: مصادقة أو إعادة للمصلحة</span></li>
+      </ul>
+    </aside>
+
+    <section class="login-form">
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-mode="login">تسجيل الدخول</button>
+        <button type="button" data-mode="register" id="tab-register" hidden>حساب جديد</button>
+      </div>
+      <div id="login-pane">
+      <h2>تسجيل دخول الموظفين</h2>
+      <p class="sub">حسابات رئيس ورؤساء المصالح. مدير النظام يدخل من لوحة الإدارة.</p>
+      <form id="login-form" novalidate>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="field">
+            <label for="lg-user">اسم المستخدم <span class="req">*</span></label>
+            <input id="lg-user" autocomplete="username" dir="ltr" placeholder="اسم المستخدم">
+          </div>
+          <div class="field">
+            <label for="lg-pass">كلمة المرور <span class="req">*</span></label>
+            <input id="lg-pass" type="password" autocomplete="current-password" placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">دخول ←</button>
+        </div>
+      </form>
+      </div>
+
+      <!-- تسجيل حساب موظف: في النسخة التجريبية فقط (الخادم يرفضه في الإنتاج) -->
+      <form id="register-form" novalidate hidden>
+        <h2>إنشاء حساب موظف</h2>
+        <p class="sub">اختر مصلحتك من قائمة المصالح: تظهر لك طلبات مصلحتك غير الموجّهة، وتصلح لمعالجة الطلبات الموجّهة إليك.</p>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="grid2">
+            <div class="field">
+              <label for="rg-name">الاسم الكامل <span class="req">*</span></label>
+              <input id="rg-name" autocomplete="name" placeholder="الاسم واللقب">
+            </div>
+            <div class="field">
+              <label for="rg-user">اسم المستخدم <span class="req">*</span></label>
+              <input id="rg-user" dir="ltr" autocomplete="username" placeholder="karim.s">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="rg-phone">رقم الهاتف <span class="req">*</span></label>
+              <input id="rg-phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="0550112233">
+            </div>
+            <div class="field">
+              <label for="rg-email">البريد الإلكتروني <span class="req">*</span></label>
+              <input id="rg-email" dir="ltr" type="email" autocomplete="email" placeholder="nom@example.com">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="rg-department">المصلحة <span class="req">*</span></label>
+              <select id="rg-department"><option value="">اختر المصلحة</option></select>
+            </div>
+            <div class="field">
+              <label for="rg-pass">كلمة المرور <span class="req">*</span></label>
+              <input id="rg-pass" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ═════════ التطبيق ═════════ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="logo">🗂️</div>
+    <div class="who"><b id="who-name">—</b><small id="who-role">—</small></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="bell" title="الإشعارات" aria-label="الإشعارات">
+      🔔<span class="bell-count" id="bell-count" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+  </header>
+
+  <nav class="main-nav" id="main-nav">
+    <button data-tab="dashboard" class="active">📊 لوحة التحكم</button>
+    <button data-tab="requests" id="nav-requests">📋 الطلبات</button>
+    <button data-tab="notifications">🔔 الإشعارات <span id="nav-badge"></span></button>
+  </nav>
+
+  <main id="view"></main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+
+<script src="assets/js/portal-core.js?v=14"></script>
+<script src="assets/js/cloud-sync.js?v=23"></script>
+<script src="assets/js/local-archive.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.Portal;
+  var S = P.Service;
+  var state = { tab: 'dashboard', filter: '', query: '' };
+
+  var elLogin = document.getElementById('login-screen');
+  var elApp = document.getElementById('app');
+  var elView = document.getElementById('view');
+  var elBellCount = document.getElementById('bell-count');
+  var elNav = document.getElementById('main-nav');
+
+  function session() { return P.getSession('staff'); }
+  function isMayor() { var s = session(); return s && (s.role === 'mayor' || s.role === 'admin'); }
+  function isTech() { var s = session(); return s && s.role === 'technical'; }
+  function badge(st) { return '<span class="badge ' + st.cls + '">' + P.esc(st.label) + '</span>'; }
+  function prio(p) {
+    var item = P.PRIORITY[p] || P.PRIORITY.normal;
+    return '<span class="pr ' + item.cls + '">' + P.esc(item.label) + '</span>';
+  }
+  function typeLabel(t) { return P.TYPES[t] || t || '—'; }
+  function headName(c) {
+    if (c.assignedToName) return c.assignedToName;
+    var u = c.assignedTo ? S.getUserById(c.assignedTo) : null;
+    return u ? u.fullName : '—';
+  }
+
+  /* ── الدخول ── */
+  document.getElementById('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var username = document.getElementById('lg-user').value.trim();
+    var password = document.getElementById('lg-pass').value;
+    // أولًا: جلسة حقيقية على الخادم (البيانات لا تصل من الخادم دونها)
+    var auth = (window.AppCloud && window.AppCloud.login) ? await window.AppCloud.login(username, password, 'employee') : null;
+    if (auth && auth.ok) {
+      P.setSession('staff', auth.session);
+      startApp();
+      return;
+    }
+    if (!auth || auth.unsupported) {
+      var result = S.login('employee', username, password);
+      if (result.error) return P.toast(result.error, 'error');
+      P.setSession('staff', result.session);
+      startApp();
+      return;
+    }
+    P.toast(auth.error || 'اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+  });
+
+  /* ── تبويب «حساب جديد»: يظهر في النسخة التجريبية وحدها ── */
+  var regTab = document.getElementById('tab-register');
+  var loginPane = document.getElementById('login-pane');
+  var registerForm = document.getElementById('register-form');
+
+  function setMode(mode) {
+    var register = mode === 'register';
+    loginPane.hidden = register;
+    registerForm.hidden = !register;
+    document.querySelectorAll('.login-form .tabs [data-mode]').forEach(function (b) {
+      b.classList.toggle('active', (b.dataset.mode === 'register') === register);
+    });
+  }
+  document.querySelectorAll('.login-form .tabs [data-mode]').forEach(function (b) {
+    b.onclick = function () { setMode(b.dataset.mode); };
+  });
+
+  document.getElementById('rg-department').innerHTML = '<option value="">اختر المصلحة</option>' +
+    P.DEPARTMENTS.map(function (d) { return '<option>' + P.esc(d) + '</option>'; }).join('');
+
+  fetch('/api/health', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
+    if (data && data.demo) regTab.hidden = false;
+  }).catch(function () { /* بلا اتصال: يبقى التسجيل مخفيًا */ });
+
+  /* ── إنشاء حساب موظف مرتبط بمصلحة (النسخة التجريبية) ── */
+  registerForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name = document.getElementById('rg-name').value.trim();
+    var user = document.getElementById('rg-user').value.trim().toLowerCase();
+    var phone = document.getElementById('rg-phone').value;
+    var email = document.getElementById('rg-email').value.trim();
+    var department = document.getElementById('rg-department').value;
+    var pass = document.getElementById('rg-pass').value;
+    if (name.length < 3) return P.toast('الاسم الكامل مطلوب (3 أحرف على الأقل)', 'error');
+    if (!/^[a-z0-9._-]{3,30}$/.test(user)) return P.toast('اسم المستخدم: أحرف لاتينية أو أرقام فقط (3 إلى 30)', 'error');
+    if (!P.isValidPhone(phone)) return P.toast('رقم الهاتف غير صحيح — مثال: 0550112233', 'error');
+    if (!P.isValidEmail(email)) return P.toast('البريد الإلكتروني غير صحيح', 'error');
+    if (!department) return P.toast('يرجى اختيار المصلحة', 'error');
+    if (pass.length < 6) return P.toast('كلمة المرور 6 أحرف على الأقل', 'error');
+
+    var result = (window.AppCloud && window.AppCloud.register)
+      ? await window.AppCloud.register({
+        accountType: 'employee', fullName: name, username: user,
+        phone: phone, email: email, department: department, password: pass
+      })
+      : { unsupported: true };
+    if (result.unsupported) return P.toast('إنشاء الحساب يتطلّب اتصالًا بالخادم', 'error');
+    if (result.error) return P.toast(result.error, 'error');
+    P.setSession('staff', result.session);
+    P.toast('تم إنشاء حسابك بنجاح 🎉');
+    startApp();
+  });
+
+  function startApp() {
+    var s = session();
+    if (!s) {
+      elLogin.hidden = false;
+      elApp.hidden = true;
+      return;
+    }
+    elLogin.hidden = true;
+    elApp.hidden = false;
+    document.getElementById('who-name').textContent = s.fullName || s.username;
+    document.getElementById('who-role').textContent = (P.ROLE_LABEL[s.role] || '') + (s.department ? ' — ' + s.department : '');
+    document.getElementById('nav-requests').textContent = isTech() ? '📋 الطلبات الموجّهة إليّ' : '📋 كل الطلبات';
+    go('dashboard');
+  }
+
+  function go(tab) {
+    state.tab = tab;
+    elNav.querySelectorAll('button[data-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    render();
+  }
+
+  elNav.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-tab]');
+    if (btn) go(btn.dataset.tab);
+  });
+
+  document.getElementById('bell').onclick = function () {
+    S.markAllRead(session().userId);
+    go('notifications');
+  };
+
+  document.getElementById('logout').onclick = async function () {
+    P.setSession('staff', null);
+    if (window.AppCloud && window.AppCloud.logout) await window.AppCloud.logout();
+    location.reload();
+  };
+
+  /* ── مزامنة بين الصفحات ── */
+  P.onChange(function () {
+    if (!session()) return;
+    updateBell();
+    var modalOpen = document.getElementById('modal-root').children.length > 0;
+    if (!modalOpen && (state.tab === 'dashboard' || state.tab === 'requests' || state.tab === 'notifications')) {
+      render();
+    }
+  });
+
+  function updateBell() {
+    var s = session();
+    if (!s) return;
+    var n = S.unreadCount(s.userId);
+    elBellCount.hidden = n === 0;
+    elBellCount.textContent = n;
+    var nb = document.getElementById('nav-badge');
+    if (nb) nb.innerHTML = n ? ' <b class="badge b-rejected">' + n + '</b>' : '';
+  }
+
+  /* ── العرض ── */
+  function render() {
+    var s = session();
+    if (!s) return;
+    updateBell();
+    if (state.tab === 'dashboard') return renderDashboard(s);
+    if (state.tab === 'requests') return renderRequests(s);
+    if (state.tab === 'notifications') return renderNotifications(s);
+  }
+
+  function renderDashboard(s) {
+    var list = S.visibleFor(s);
+    var fresh = list.filter(function (c) { return c.status === 'new'; });
+    var working = list.filter(function (c) { return c.status === 'in_progress'; });
+    var pending = list.filter(function (c) { return c.status === 'resolved' && c.solutionApproval === 'pending'; });
+    var solved = list.filter(function (c) { return c.status === 'archived' || (c.status === 'resolved' && c.solutionApproval === 'approved'); });
+    var rejected = list.filter(function (c) { return c.status === 'rejected'; });
+
+    elView.innerHTML =
+      '<div class="hero">' +
+        '<h2>مرحبًا، ' + P.esc(s.fullName) + ' 👋</h2>' +
+        '<p>' + (isMayor() ? 'طلبات المواطنين الجديدة والقرارات بانتظارك.' : 'الطلبات الموجّهة إلى مصلحتك.') + '</p>' +
+        '<div class="hero-stats">' +
+          '<div><b>' + P.fmtNum(list.length) + '</b><span>إجمالي الطلبات</span></div>' +
+          '<div><b>' + P.fmtNum(fresh.length) + '</b><span>جديدة</span></div>' +
+          '<div><b>' + P.fmtNum(working.length) + '</b><span>قيد المعالجة</span></div>' +
+          '<div><b>' + P.fmtNum(pending.length) + '</b><span>بانتظار المصادقة</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stats">' +
+        '<div class="card stat" style="--stat-c:var(--c-info)"><div class="ico">📥</div><div><b>' + P.fmtNum(fresh.length) + '</b><span>طلبات جديدة</span></div></div>' +
+        '<div class="card stat" style="--stat-c:var(--c-warning)"><div class="ico">🔧</div><div><b>' + P.fmtNum(working.length) + '</b><span>قيد المعالجة</span></div></div>' +
+        '<div class="card stat" style="--stat-c:var(--c-gold)"><div class="ico">⏳</div><div><b>' + P.fmtNum(pending.length) + '</b><span>بانتظار المصادقة</span></div></div>' +
+        '<div class="card stat" style="--stat-c:var(--c-success)"><div class="ico">✅</div><div><b>' + P.fmtNum(solved.length) + '</b><span>تم حلّها</span></div></div>' +
+        '<div class="card stat" style="--stat-c:var(--c-danger)"><div class="ico">⛔</div><div><b>' + P.fmtNum(rejected.length) + '</b><span>مرفوضة</span></div></div>' +
+      '</div>' +
+      '<div class="split">' +
+        '<div class="card card-pad">' +
+          '<div class="panel-title">' + (isMayor() ? '📥 طلبات بانتظار القرار' : '🔧 طلبات قيد الإنجاز') + '</div>' +
+          '<div class="list">' +
+            ((isMayor() ? fresh : working).slice(0, 5).map(rowItem).join('') || '<div class="empty">لا توجد طلبات في هذه الحالة.</div>') +
+          '</div>' +
+          '<button class="btn btn-ghost btn-sm" style="margin-top:10px" data-go="requests">عرض كل الطلبات</button>' +
+        '</div>' +
+        '<div class="card card-pad">' +
+          '<div class="panel-title">📊 حسب المصلحة</div>' +
+          departmentChart(list) +
+        '</div>' +
+      '</div>';
+
+    var goBtn = elView.querySelector('[data-go="requests"]');
+    if (goBtn) goBtn.onclick = function () { go('requests'); };
+    bindItems();
+  }
+
+  function rowItem(c) {
+    return '<div class="item" data-open="' + c.id + '">' +
+      '<div class="body"><h3><span class="ref">' + P.esc(c.referenceNo) + '</span> ' + badge(S.statusOf(c)) + '</h3>' +
+      '<p>' + P.esc(typeLabel(c.type)) + ' — ' + P.esc((c.description || '').slice(0, 70)) + '</p>' +
+      '<small class="hint">📍 ' + P.esc(c.location || '—') + ' • ' + P.fmtDate(c.createdAt) + '</small></div>' +
+      '<div class="meta">' + prio(c.priority) + (P.slaBadgeHTML ? P.slaBadgeHTML(c) : '') + '</div></div>';
+  }
+
+  function departmentChart(list) {
+    var counts = {};
+    list.forEach(function (c) {
+      var key = c.department || 'غير موجّه';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (!keys.length) return '<div class="empty">لا توجد بيانات.</div>';
+    var max = Math.max.apply(null, keys.map(function (k) { return counts[k]; }));
+    return keys.map(function (k) {
+      return '<div style="margin-bottom:8px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;margin-bottom:3px"><span>' + P.esc(k) + '</span><span>' + counts[k] + '</span></div>' +
+        '<div style="height:9px;border-radius:99px;background:var(--c-bg);overflow:hidden"><div style="height:100%;width:' + (counts[k] / max * 100) + '%;background:linear-gradient(90deg,var(--c-primary),var(--c-primary-light))"></div></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderRequests(s) {
+    var list = S.visibleFor(s);
+    var q = state.query.toLowerCase();
+    var filtered = list.filter(function (c) {
+      if (state.filter && c.status !== state.filter) return false;
+      if (!q) return true;
+      var citizen = S.citizenOf(c);
+      return [c.referenceNo, c.description, c.location, c.department, headName(c), citizen ? citizen.fullName : '']
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+
+    elView.innerHTML =
+      '<div class="page-head"><div><h2>' + (isTech() ? '📋 الطلبات الموجّهة إليّ' : '📋 كل الطلبات') + '</h2>' +
+        '<p>' + P.fmtNum(filtered.length) + ' طلب — اضغط على الطلب لمعالجته.</p></div></div>' +
+      '<div class="filters">' +
+        '<input id="rq-search" placeholder="بحث برقم الطلب، المواطن، الوصف…" value="' + P.esc(state.query) + '">' +
+        '<select id="rq-status"><option value="">كل الحالات</option>' +
+        Object.keys(P.STATUS).map(function (k) {
+          return '<option value="' + k + '"' + (state.filter === k ? ' selected' : '') + '>' + P.esc(P.STATUS[k].label) + '</option>';
+        }).join('') + '</select>' +
+      '</div>' +
+      '<div class="card table-wrap">' +
+        '<table><thead><tr><th>الرقم</th><th>النوع</th><th>المواطن</th><th>الحي</th><th>المصلحة</th><th>رئيس المصلحة</th><th>الأولوية</th><th>الحالة</th><th>التاريخ</th></tr></thead>' +
+        '<tbody>' + (filtered.length ? filtered.map(function (c) {
+          var citizen = S.citizenOf(c) || {};
+          return '<tr class="clickable" data-open="' + c.id + '">' +
+            '<td><span class="ref">' + P.esc(c.referenceNo) + '</span></td>' +
+            '<td>' + P.esc(typeLabel(c.type)) + '</td>' +
+            '<td>' + P.esc(citizen.fullName || '—') + '</td>' +
+            '<td>' + P.esc(c.location || '—') + '</td>' +
+            '<td>' + P.esc(c.department || '—') + '</td>' +
+            '<td>' + P.esc(c.assignedTo ? headName(c) : '—') + '</td>' +
+            '<td>' + prio(c.priority) + (P.slaBadgeHTML ? ('<br>' + P.slaBadgeHTML(c)) : '') + '</td>' +
+            '<td>' + badge(S.statusOf(c)) + '</td>' +
+            '<td><small>' + P.fmtDate(c.createdAt) + '</small></td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="9"><div class="empty">لا توجد طلبات مطابقة.</div></td></tr>') + '</tbody></table>' +
+      '</div>';
+
+    var search = document.getElementById('rq-search');
+    search.oninput = function () {
+      state.query = search.value;
+      clearTimeout(search._t);
+      search._t = setTimeout(function () { renderRequests(s); }, 350);
+    };
+    var sel = document.getElementById('rq-status');
+    sel.onchange = function () { state.filter = sel.value; renderRequests(s); };
+    bindItems();
+  }
+
+  function renderNotifications(s) {
+    var items = S.notificationsFor(s.userId);
+    elView.innerHTML =
+      '<div class="page-head"><div><h2>🔔 الإشعارات</h2><p>طلبات جديدة، توجيهات، ورسائل المواطنين.</p></div>' +
+        (items.length ? '<button class="btn btn-ghost" id="mark-all">تعليم الكل كمقروء</button>' : '') + '</div>' +
+      '<div class="card" id="push-card" style="display:none">' +
+        '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+          '<div><b>📱 إشعارات الهاتف</b><br><small data-push-note>استقبل تنبيهًا على هاتفك عند وصول طلب أو توجيه جديد.</small></div>' +
+          '<button class="btn btn-primary btn-sm" id="push-toggle" type="button">تفعيل</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        (items.length ? items.map(function (n) {
+          return '<div class="notif ' + (n.read ? 'read' : 'unread') + '" data-notif="' + n.id + '"' +
+            (n.complaintId ? ' data-open-complaint="' + n.complaintId + '"' : '') + '>' +
+            '<span class="dot"></span><div style="flex:1"><b>' + P.esc(n.message) + '</b>' +
+            '<small>' + P.fmtDateTime(n.createdAt) + (n.complaintId ? ' — اضغط لعرض الطلب' : '') + '</small></div></div>';
+        }).join('') : '<div class="empty"><span class="big">🔕</span>لا توجد إشعارات بعد.</div>') +
+      '</div>';
+
+    var mark = document.getElementById('mark-all');
+    if (mark) mark.onclick = function () { S.markAllRead(s.userId); render(); P.toast('تم تعليم كل الإشعارات كمقروءة'); };
+
+    // تفعيل إشعارات الهاتف: يظهر الزر إن كان الخادم مهيّأ والجهاز يدعمها
+    if (window.AppPush) {
+      window.AppPush.mount(document.getElementById('push-card'), document.getElementById('push-toggle'));
+    }
+    elView.querySelectorAll('[data-notif]').forEach(function (el) {
+      el.onclick = function () {
+        S.markRead(el.dataset.notif);
+        if (el.dataset.openComplaint) openDetail(el.dataset.openComplaint);
+        else render();
+      };
+    });
+  }
+
+  function bindItems() {
+    elView.querySelectorAll('[data-open]').forEach(function (el) {
+      el.onclick = function () { openDetail(el.dataset.open); };
+    });
+  }
+
+  /* ── تفاصيل الطلب + الإجراءات ── */
+  function openDetail(id) {
+    var s = session();
+    var c = S.getComplaint(id);
+    if (!c || !S.canView(s, c)) return P.toast('غير مصرّح لك بهذا الطلب', 'error');
+
+    var citizen = S.citizenOf(c) || {};
+    var messages = (c.comments || []).filter(function (m) { return !m.isInternal || s.role !== 'citizen'; });
+
+    var actions = '';
+    if (isMayor() && c.status === 'new') {
+      actions =
+        '<div class="panel-title" style="margin-top:16px">✅ قبول وتوجيه الطلب</div>' +
+        '<div class="grid2">' +
+          '<div class="field"><label for="rt-dept">المصلحة</label><select id="rt-dept">' +
+            P.DEPARTMENTS.map(function (d) {
+              return '<option' + (d === S.departmentOfType(c.type) ? ' selected' : '') + '>' + P.esc(d) + '</option>';
+            }).join('') + '</select></div>' +
+          '<div class="field"><label for="rt-head">رئيس المصلحة</label><select id="rt-head"></select></div>' +
+        '</div>' +
+        '<button class="btn btn-success" style="margin-top:8px" id="act-accept">قبول وتوجيه إلى المصلحة</button>' +
+        '<div class="panel-title" style="margin-top:20px">⛔ رفض الطلب</div>' +
+        '<textarea id="reject-reason" placeholder="سبب الرفض الذي سيُبلَّغ للمواطن…"></textarea>' +
+        '<button class="btn btn-danger btn-sm" style="margin-top:6px" id="act-reject">تأكيد الرفض</button>';
+    }
+
+    if (isMayor() && c.status === 'resolved' && c.solutionApproval === 'pending') {
+      actions =
+        '<div class="panel-title" style="margin-top:16px">🔍 مراجعة حل المصلحة</div>' +
+        (c.solution ? '<div class="note" style="margin-bottom:8px">' + P.esc(c.solution.note) + '</div>' +
+          '<img src="' + c.solution.photo + '" alt="صورة الحل" style="width:100%;max-width:320px;border-radius:12px;border:1px solid var(--c-border)">' : '') +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+          '<button class="btn btn-success" id="act-approve">قبول الحل وإبلاغ المواطن</button>' +
+          '<button class="btn btn-warning" id="act-redo-toggle">إعادة الحل للمصلحة</button>' +
+        '</div>' +
+        '<div id="redo-box" hidden style="margin-top:10px">' +
+          '<textarea id="redo-reason" placeholder="سبب إعادة الطلب إلى المصلحة…"></textarea>' +
+          '<button class="btn btn-danger btn-sm" style="margin-top:6px" id="act-redo">إرسال الإعادة</button>' +
+        '</div>';
+    }
+
+    if (isTech() && c.assignedTo === s.userId && c.status === 'in_progress') {
+      actions =
+        '<div class="panel-title" style="margin-top:16px">🔧 إنجاز الطلب</div>' +
+        (c.redoReason ? '<div class="note danger" style="margin-bottom:8px">🔄 أعاده مدير المصلحة — السبب: ' + P.esc(c.redoReason) + '</div>' : '') +
+        '<div class="field"><label for="sol-note">وصف الحل <span class="req">*</span></label>' +
+          '<textarea id="sol-note" placeholder="ماذا أنجزت لحل المشكلة؟"></textarea></div>' +
+        '<div class="field" style="margin-top:10px"><label for="sol-photo">صورة حل المشكلة <span class="req">*</span></label>' +
+          '<input id="sol-photo" type="file" accept="image/*" capture="environment">' +
+          '<div class="photo-preview" id="sol-preview"></div></div>' +
+        '<button class="btn btn-success" style="margin-top:8px" id="act-solve">تم حل المشكلة وإرسالها للمصادقة</button>';
+    }
+
+    if (isMayor() && c.status === 'resolved' && c.solutionApproval === 'approved') {
+      actions = '<div class="panel-foot" style="margin-top:16px"><button class="btn btn-ghost" id="act-archive">أرشفة الطلب</button></div>';
+    }
+
+    var html =
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
+        badge(S.statusOf(c)) + prio(c.priority) + (P.slaBadgeHTML ? P.slaBadgeHTML(c) : '') +
+        '<span class="badge b-new">' + P.esc(typeLabel(c.type)) + '</span>' +
+        '<span class="badge b-archived">' + P.esc(c.referenceNo) + '</span>' +
+      '</div>' +
+      '<div class="detail-grid">' +
+        '<div>' +
+          '<div class="panel-title">📄 وصف المشكلة</div>' +
+          '<div class="note">' + P.esc(c.description) + '</div>' +
+          (c.attachments && c.attachments.length ?
+            '<div class="panel-title" style="margin-top:16px">🖼️ صورة المشكلة</div>' +
+            '<div class="photo-preview">' + c.attachments.map(function (a) {
+              var src = a.url || a.dataUrl;
+              return '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="صورة المشكلة"></a>';
+            }).join('') + '</div>' : '<div class="note" style="margin-top:10px;color:var(--c-muted)">لا توجد صورة مرفقة.</div>') +
+          (c.gps ? '<div class="panel-title" style="margin-top:16px">📍 موقع المشكلة</div>' + P.mapHTML(c.gps) : '') +
+          (c.solution && c.solutionApproval === 'approved' ?
+            '<div class="panel-title" style="margin-top:16px">✅ الحل المعتمد</div>' +
+            '<div class="note success">' + P.esc(c.solution.note) + '</div>' +
+            '<img src="' + c.solution.photo + '" alt="صورة الحل" style="width:100%;max-width:320px;border-radius:12px;border:1px solid var(--c-border);margin-top:8px">' : '') +
+          (c.status === 'rejected' && c.rejectedReason ?
+            '<div class="panel-title" style="margin-top:16px">⛔ سبب الرفض</div>' +
+            '<div class="note danger">' + P.esc(c.rejectedReason) + '</div>' : '') +
+          (c.redoReason && c.status === 'in_progress' ?
+            '<div class="note danger" style="margin-top:16px">🔄 إعادة للمعالجة — ' + P.esc(c.redoReason) + '</div>' : '') +
+          '<div class="panel-title" style="margin-top:18px">💬 المحادثة (' + messages.length + ')</div>' +
+          '<div class="thread">' +
+            (messages.length ? messages.map(function (m) {
+              return '<div class="bubble ' + (m.isInternal ? 'internal' : '') + '"><header><b>' + P.esc(m.userName || '—') + '</b><span>' + P.fmtDateTime(m.createdAt) + '</span></header><p>' + P.esc(m.text) + '</p></div>';
+            }).join('') : '<small class="hint">لا توجد رسائل بعد.</small>') +
+          '</div>' +
+          '<div class="composer">' +
+            '<input type="text" id="msg-text" placeholder="رسالة للمواطن أو ملاحظة داخلية…">' +
+            '<label><input type="checkbox" id="msg-internal"> داخلية</label>' +
+            '<button class="btn btn-primary btn-sm" id="msg-send">إرسال</button>' +
+          '</div>' +
+          actions +
+        '</div>' +
+        '<div>' +
+          '<div class="panel-title">👤 بيانات المواطن</div>' +
+          '<div class="kv"><span>الاسم</span><b>' + P.esc(citizen.fullName || '—') + '</b></div>' +
+          '<div class="kv"><span>الهاتف</span><b dir="ltr">' + P.esc(citizen.phone || '—') + '</b></div>' +
+          '<div class="kv"><span>البريد</span><b dir="ltr">' + P.esc(citizen.email || '—') + '</b></div>' +
+          '<div class="kv"><span>الحي</span><b>' + P.esc(citizen.address || c.location || '—') + '</b></div>' +
+          '<div class="kv"><span>تاريخ الإرسال</span><b>' + P.fmtDateTime(c.createdAt) + '</b></div>' +
+          '<div class="kv"><span>المصلحة</span><b>' + P.esc(c.department || 'لم تُوجَّه بعد') + '</b></div>' +
+          '<div class="kv"><span>رئيس المصلحة</span><b>' + P.esc(c.assignedTo ? headName(c) : '—') + '</b></div>' +
+          (c.acceptedAt ? '<div class="kv"><span>تاريخ القبول</span><b>' + P.fmtDateTime(c.acceptedAt) + '</b></div>' : '') +
+          ((c.status === 'new' || c.status === 'in_progress') ? '<div class="kv"><span>موعد SLA</span><b>' + P.esc(P.slaCountdown ? P.slaCountdown(c.status === 'new' ? c.slaResponseDueAt : c.slaResolutionDueAt) : '') + ' — ' + P.fmtDateTime(c.status === 'new' ? c.slaResponseDueAt : c.slaResolutionDueAt) + '</b></div>' : '') +
+          (c.resolvedAt ? '<div class="kv"><span>تاريخ الإنجاز</span><b>' + P.fmtDateTime(c.resolvedAt) + '</b></div>' : '') +
+          (c.approvedAt ? '<div class="kv"><span>تاريخ المصادقة</span><b>' + P.fmtDateTime(c.approvedAt) + '</b></div>' : '') +
+          (c.redoCount ? '<div class="kv"><span>مرات الإعادة</span><b>' + c.redoCount + '</b></div>' : '') +
+        '</div>' +
+      '</div>';
+
+    P.modal('الطلب ' + c.referenceNo, html);
+
+    /* رسالة */
+    document.getElementById('msg-send').onclick = function () {
+      var internal = document.getElementById('msg-internal');
+      var result = S.addComment(s, c.id, document.getElementById('msg-text').value, internal ? internal.checked : false);
+      if (result.error) return P.toast(result.error, 'error');
+      P.toast('تم إرسال الرسالة');
+      openDetail(c.id);
+    };
+
+    /* قبول وتوجيه */
+    if (document.getElementById('act-accept')) {
+      var deptSel = document.getElementById('rt-dept');
+      var headSel = document.getElementById('rt-head');
+      var fillHeads = function () {
+        var heads = S.headsForDepartment(deptSel.value);
+        headSel.innerHTML = heads.length
+          ? heads.map(function (h) { return '<option value="' + h.id + '">' + P.esc(h.fullName) + ' — ' + P.esc(h.department || '') + '</option>'; }).join('')
+          : '<option value="">لا يوجد رئيس مصلحة في هذا التخصص</option>';
+      };
+      deptSel.onchange = fillHeads;
+      fillHeads();
+
+      document.getElementById('act-accept').onclick = function () {
+        var result = S.acceptAndRoute(s, c.id, deptSel.value, headSel.value);
+        if (result.error) return P.toast(result.error, 'error');
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تم قبول الطلب وتوجيهه إلى مصلحة ' + deptSel.value);
+        render();
+      };
+
+      document.getElementById('act-reject').onclick = function () {
+        var result = S.reject(s, c.id, document.getElementById('reject-reason').value);
+        if (result.error) return P.toast(result.error, 'error');
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تم رفض الطلب وإبلاغ المواطن');
+        render();
+      };
+    }
+
+    /* مراجعة الحل */
+    if (document.getElementById('act-approve')) {
+      document.getElementById('act-approve').onclick = function () {
+        var result = S.approveSolution(s, c.id);
+        if (result.error) return P.toast(result.error, 'error');
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تمت المصادقة على الحل وإبلاغ المواطن ✅');
+        render();
+      };
+      document.getElementById('act-redo-toggle').onclick = function () {
+        var box = document.getElementById('redo-box');
+        box.hidden = !box.hidden;
+      };
+      document.getElementById('act-redo').onclick = function () {
+        var result = S.requestRedo(s, c.id, document.getElementById('redo-reason').value);
+        if (result.error) return P.toast(result.error, 'error');
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تمت إعادة الطلب إلى المصلحة وإبلاغ رئيسها');
+        render();
+      };
+    }
+
+    /* إنجاز الطلب */
+    if (document.getElementById('act-solve')) {
+      var fileInput = document.getElementById('sol-photo');
+      var pendingPhoto = null;
+      fileInput.onchange = async function () {
+        var file = fileInput.files[0];
+        if (!file) { pendingPhoto = null; document.getElementById('sol-preview').innerHTML = ''; return; }
+        try {
+          pendingPhoto = (await P.compressImage(file)).dataUrl;
+          document.getElementById('sol-preview').innerHTML = '<img src="' + pendingPhoto + '" alt="معاينة صورة الحل">';
+        } catch (err) {
+          pendingPhoto = null;
+          P.toast(err.message, 'error');
+        }
+      };
+      document.getElementById('act-solve').onclick = function () {
+        var result = S.submitSolution(s, c.id, document.getElementById('sol-note').value, pendingPhoto);
+        if (result.error) return P.toast(result.error, 'error');
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تم إنجاز الطلب وإشعار مدير المصلحة 💪');
+        render();
+      };
+    }
+
+    /* الأرشفة */
+    if (document.getElementById('act-archive')) {
+      document.getElementById('act-archive').onclick = async function () {
+        if (window.LocalArchive) {
+          try { await window.LocalArchive.archive(c); }
+          catch (err) { return P.toast('تعذر إنشاء ملف الأرشيف: ' + ((err && err.message) || err), 'error'); }
+        }
+        var result = S.archive(s, c.id);
+        if (result.error) return P.toast(result.error, 'error');
+        // الصور صارت داخل ملف PDF محلي: تُنزع من السجل ليحذفها الخادم من مخزنه
+        var fresh = S.getComplaint(c.id);
+        if (fresh) {
+          fresh.attachments = [];
+          fresh.resolutionPhoto = null;
+          if (fresh.solution) fresh.solution.photo = null;
+          fresh.archivedPdf = true;
+          fresh.archivedAt = new Date().toISOString();
+          fresh.updatedAt = new Date().toISOString();
+          S.saveComplaint(fresh);
+        }
+        document.getElementById('modal-root').innerHTML = '';
+        P.toast('تمت أرشفة الطلب في ملف PDF مضغوط على الجهاز');
+        render();
+      };
+    }
+  }
+
+  /* ── تحديث شارات SLA دوريًا ── */
+  setInterval(function () {
+    document.querySelectorAll('.sla-badge[data-cid]').forEach(function (el) {
+      var c = S.getComplaint(el.dataset.cid);
+      if (!c) return;
+      var html = P.slaBadgeHTML(c);
+      if (html) el.outerHTML = html;
+      else el.remove();
+    });
+  }, 30000);
+
+  /* ── الإقلاع ── */
+  (async function boot() {
+    // ننتظر المزامنة الأولى حتى تصل أحدث بيانات الخادم قبل عرض الواجهة
+    if (window.AppCloud && window.AppCloud.ready) {
+      try { await window.AppCloud.ready(); } catch (e) { /* متابعة بدون خادم */ }
+    }
+    var me = null;
+    if (window.AppCloud && window.AppCloud.session) {
+      me = await window.AppCloud.session();
+      // بوابة الموظفين: موظف أو مدير المصلحة فقط (لا مواطن ولا مدير نظام)
+      if (me && me.ok && me.session && (me.session.role === 'technical' || me.session.role === 'mayor')) {
+        P.setSession('staff', me.session);
+      } else if (me && me.ok && me.session) {
+        P.setSession('staff', null);
+      } else if (me && me.ok === false) {
+        P.setSession('staff', null);
+      }
+    }
+    P.startWatching();
+    startApp();
+  })();
+
+  // انتهت الجلسة على الخادم: أخفِ البيانات المحلية واطلب الدخول من جديد
+  window.addEventListener('app-cloud-auth-lost', function () {
+    if (!P.getSession('staff')) return;
+    P.setSession('staff', null);
+    location.reload();
+  });
+})();
+</script>
+<script>
+  // تسجيل Service Worker: شرط عرض «تثبيت التطبيق» على أندرويد (لا يخزّن شيئًا)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () { /* التثبيت غير متاح */ });
+    });
+  }
+</script>
+</body>
+</html>

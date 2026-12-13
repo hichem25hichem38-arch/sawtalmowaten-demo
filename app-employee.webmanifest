@@ -1,0 +1,19 @@
+{
+  "name": "صوت المواطن — الموظف",
+  "short_name": "صوت الموظف",
+  "description": "تابع طلبات حيّك من الهاتف: المعالجة، الحل، والمصادقة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/employee?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f7",
+  "theme_color": "#1a5276",
+  "categories": ["government", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "ouled-bessam-citizen-complaints",
+  "version": "2.0.0",
+  "description": "تطبيق إدارة ",
+  "main": "electron/main.js",
+  "author": "إدارة",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "serve": "node server.js",
+    "build:site": "npm run test:api && node scripts/build-site.js && node scripts/test-site-build.js",
+    "push:state": "node scripts/push-state.js",
+    "test:site:preview": "node scripts/test-site-preview.js",
+    "demo:reset": "node scripts/reset-demo.js",
+    "predeploy": "npm run build:site && node scripts/test-site-preview.js",
+    "test:api": "node scripts/test-google-auth.js && node scripts/test-password-hash.js && node scripts/test-account-link-google.js && node scripts/test-register-district-claim.js && node scripts/test-register-ip-limit.js && node scripts/test-demo-register-and-daily-quota.js && node scripts/test-throttle-concurrent.js && node scripts/test-seed-accounts-closed.js && node scripts/test-owner-creates-real-admin.js",
+    "dev": "electron . --dev",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "dependencies": {
+    "realm": "^12.13.1"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "wrangler": "^4.170.0"
+  },
+  "build": {
+    "appId": "dz.maslaha.citizen-complaints",
+    "productName": "طلبات المستخدمين",
+    "asar": true,
+    "files": [
+      "phase1index.html",
+      "electron/**/*",
+      "package.json",
+      "node_modules/realm/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+name: Restore Test
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Find newest backup
+        id: backup
+        run: |
+          dir=$(ls -d backups/apc-ob-production-* | sort | tail -n 1)
+          if [ -z "$dir" ]; then
+            echo "No APC-OB backup directory found" >&2
+            exit 1
+          fi
+          echo "dir=$dir" >> $GITHUB_OUTPUT
+      - name: Integrity check
+        run: node scripts/check-backup-integrity.js "${{ steps.backup.outputs.dir }}"
+      - name: Check required secret
+        env:
+          BACKUP_ACCOUNTS_PASSPHRASE: ${{ secrets.BACKUP_ACCOUNTS_PASSPHRASE }}
+        run: |
+          if [ -z "$BACKUP_ACCOUNTS_PASSPHRASE" ]; then
+            echo "BACKUP_ACCOUNTS_PASSPHRASE secret is required for restore tests" >&2
+            exit 1
+          fi
+      - name: Restore test
+        env:
+          BACKUP_ACCOUNTS_PASSPHRASE: ${{ secrets.BACKUP_ACCOUNTS_PASSPHRASE }}
+        run: node scripts/test-backup-restore.js "${{ steps.backup.outputs.dir }}"

@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة رئيس الحي — صوت المواطن | المصلحة</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صوت المواطن">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="بوابة رئيس الحي — صوت المواطن">
+<meta property="og:description" content="سجّل حيّك، وأرسل مشكلة الحيّ بالصورة والموقع، وتابع ردّ المصلحة خطوة بخطوة. النسخة التجريبية متاحة بضغطة واحدة.">
+<meta property="og:url" content="https://site-skeo79.freebuff.site/citizen">
+<meta property="og:image" content="https://site-skeo79.freebuff.site/icons/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مبنى المصلحة وحي سكني، وهاتف يعرض موقع المشكلة على الخريطة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بوابة رئيس الحي — صوت المواطن">
+<meta name="twitter:description" content="أرسل مشكلة حيّك بالصورة والموقع، وتابع ردّ المصلحة خطوة بخطوة.">
+<meta name="twitter:image" content="https://site-skeo79.freebuff.site/icons/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css?v=4">
+<link rel="manifest" href="/app-citizen.webmanifest">
+<script src="assets/js/push-client.js?v=1" defer></script>
+<meta name="theme-color" content="#1a5276">
+<link rel="apple-touch-icon" href="/icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صوت المواطن">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- ═════════ تسجيل الدخول / إنشاء حساب ═════════ -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-card">
+    <aside class="brand">
+      <div class="emb">🏛️</div>
+      <h1>صوت المواطن</h1>
+      <p>بوابة رئيس الحي: سجّل حيّك، وأدرج مشكلة حيّك مع صورتها وموقعها الجغرافي، وتابع ردّ المصلحة خطوة بخطوة.</p>
+      <ul class="brand-list">
+        <li><span>✅</span><span>حساب واحد لكل حي — التسجيل مخصّص لرئيس الحي</span></li>
+        <li><span>📷</span><span>إرفاق صورة المشكلة وتحديد الموقع على الخريطة</span></li>
+        <li><span>🗓️</span><span>مشكلة واحدة فقط كل يوم لكل حي</span></li>
+      </ul>
+    </aside>
+
+    <section class="login-form">
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-mode="login">تسجيل الدخول</button>
+        <button type="button" data-mode="register">حساب جديد</button>
+      </div>
+
+      <!-- الدخول المباشر بحساب Google: يظهر فقط إذا هُيّأ GOOGLE_CLIENT_ID على الخادم.
+           لا يُنشئ حسابًا: التسجيل مسار واحد في تبويب «حساب جديد». -->
+      <div class="google-login" id="google-login" hidden>
+        <p class="sub">ادخل بحسابك في Gmail — للحسابات المسجّلة والموثّقة بحساب Google.</p>
+        <div id="gsi-button" class="gsi-button"></div>
+      </div>
+      <div class="login-sep" id="login-sep" hidden><span>أو باسم المستخدم</span></div>
+
+      <form id="login-form" novalidate>
+        <h2>مرحبًا بعودتك</h2>
+        <p class="sub">أدخل بيانات حسابك لمتابعة شكاواك.</p>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="field">
+            <label for="lg-user">اسم المستخدم <span class="req">*</span></label>
+            <input id="lg-user" autocomplete="username" dir="ltr" placeholder="اسم المستخدم">
+          </div>
+          <div class="field">
+            <label for="lg-pass">كلمة المرور <span class="req">*</span></label>
+            <input id="lg-pass" type="password" autocomplete="current-password" placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">دخول ←</button>
+          <button type="button" class="btn btn-ghost btn-block" id="demo-guest" hidden>🧪 الدخول كزائر تجريبي</button>
+          <p class="note" id="demo-guest-note" hidden style="margin:0;font-size:12.5px">حساب خاص بك بضغطة واحدة: 3 طلبات في اليوم، وتجربة 5 أيام. طلبك يظهر للموظفين كما في التجربة الحقيقية.</p>
+        </div>
+      </form>
+
+      <form id="register-form" novalidate hidden>
+        <h2>إنشاء حساب رئيس الحي</h2>
+        <p class="sub">حساب واحد لكل حي — كل الحقول المعلّمة بـ * إلزامية. يُفعّل الحساب بعد موافقة مدير النظام.</p>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="grid2">
+            <div class="field" id="f-name">
+              <label for="rg-name">الاسم الكامل <span class="req">*</span></label>
+              <input id="rg-name" autocomplete="name" placeholder="الاسم واللقب">
+              <small class="err">الاسم مطلوب (3 أحرف على الأقل)</small>
+              <small class="hint">اكتبه بنفسك: لا يُؤخذ من حساب Google.</small>
+            </div>
+            <div class="field" id="f-user">
+              <label for="rg-user">اسم المستخدم <span class="req">*</span></label>
+              <input id="rg-user" dir="ltr" autocomplete="username" placeholder="ahmed.b">
+              <small class="err">أحرف لاتينية أو أرقام فقط (3 إلى 30)</small>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field" id="f-phone">
+              <label for="rg-phone">رقم الهاتف <span class="req">*</span></label>
+              <input id="rg-phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="0550112233">
+              <small class="err">رقم جزائري غير صحيح (مثال: 0550112233)</small>
+            </div>
+            <div class="field" id="f-email">
+              <label for="rg-email">البريد الإلكتروني <span class="req">*</span></label>
+              <input id="rg-email" dir="ltr" type="email" autocomplete="email" placeholder="nom@example.com">
+              <small class="err">البريد الإلكتروني غير صحيح</small>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field" id="f-district">
+              <label for="rg-district">الحي الذي ترأسه <span class="req">*</span></label>
+              <select id="rg-district"><option value="">اختر الحي</option></select>
+              <small class="err">يرجى اختيار الحي (رئيس واحد لكل حي)</small>
+            </div>
+            <div class="field" id="f-pass">
+              <label for="rg-pass">كلمة المرور <span class="req">*</span></label>
+              <input id="rg-pass" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+              <small class="err">كلمة المرور 6 أحرف على الأقل</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rg-photo">صورة شخصية (اختياري)</label>
+            <input id="rg-photo" type="file" accept="image/*">
+          </div>
+          <div class="google-login" id="google-verify" hidden>
+            <p class="sub"><b>إلزامي:</b> يُربط حساب Google بملفك ويُثبت بريدك، ويبقى الدخول متاحًا باسم المستخدم وكلمة المرور. اسمك يبقى كما كتبته.</p>
+            <div id="gsi-verify" class="gsi-button"></div>
+            <p class="hint" id="google-verified" hidden></p>
+            <button type="button" class="btn btn-ghost" id="google-reset" hidden>إلغاء التحقّق بالبريد</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">إرسال الطلب</button>
+        </div>
+      </form>
+
+      <!-- طلب التسجيل معلّق: لا حساب فعّال ولا جلسة حتى يعتمده مدير النظام -->
+      <div id="pending-card" hidden>
+        <h2>تم استلام طلبك ⏳</h2>
+        <p class="sub">طلبكم لتسيير الحي <b id="pending-district">—</b> بانتظار موافقة مدير النظام.
+          بعد الاعتماد يُفتح الدخول بالحساب <b id="pending-user" dir="ltr">—</b> وكلمة المرور التي اخترتموها.</p>
+        <button type="button" class="btn btn-primary btn-block" id="pending-back">العودة لتسجيل الدخول</button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<!-- ═════════ التطبيق ═════════ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="logo" id="me-photo">🏛️</div>
+    <div class="who"><b id="who-name">—</b><small>بوابة رئيس الحي</small></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="bell" title="الإشعارات" aria-label="الإشعارات">
+      🔔<span class="bell-count" id="bell-count" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+  </header>
+
+  <div id="google-link-banner" class="google-login" hidden>
+    <p class="sub">ربط بريدك بحساب Google (اختياري): يُفعّل الدخول المباشر بزر Google لاحقًا، ولا يغيّر اسمك.</p>
+    <div id="gsi-link" class="gsi-button"></div>
+    <button type="button" class="btn btn-ghost" id="google-link-close">لاحقًا</button>
+  </div>
+
+  <nav class="main-nav" id="main-nav">
+    <button data-tab="home" class="active">🏠 الرئيسية</button>
+    <button data-tab="new">📝 شكوى جديدة</button>
+    <button data-tab="mine">📋 شكاواي</button>
+    <button data-tab="notifications">🔔 الإشعارات <span id="nav-badge"></span></button>
+  </nav>
+
+  <main id="view"></main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+
+<script src="assets/js/districts.js?v=1"></script>
+<script src="assets/js/portal-core.js?v=14"></script>
+<script src="assets/js/cloud-sync.js?v=23"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.Portal;
+  var S = P.Service;
+  var state = { tab: 'home', photo: null, gps: null, submitting: false };
+
+  /* ── عناصر ── */
+  var elLogin = document.getElementById('login-screen');
+  var elApp = document.getElementById('app');
+  var elView = document.getElementById('view');
+  var elBell = document.getElementById('bell');
+  var elBellCount = document.getElementById('bell-count');
+  var elNav = document.getElementById('main-nav');
+
+  function fillDistricts() {
+    document.getElementById('rg-district').innerHTML = '<option value="">اختر الحي</option>' +
+      P.DISTRICTS.map(function (d) { return '<option>' + P.esc(d) + '</option>'; }).join('');
+  }
+  fillDistricts();
+  // الأسماء المحدّثة من الخادم (يعدّلها مدير النظام)
+  P.loadDistricts().then(fillDistricts);
+
+  // حصة اليوم ومدة التجربة من الخادم (في الإنتاج: طلب واحد، بلا مدة تجربة)
+  fetch('/api/health', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
+    if (!data || !data.demo) return;
+    // زر «زائر تجريبي» يظهر في النسخة التجريبية وحدها (الخادم يعيد demo: true)
+    document.getElementById('demo-guest').hidden = false;
+    document.getElementById('demo-guest-note').hidden = false;
+    S.setDailyLimit(data.demoDailyLimit);
+    demoTrialDays = Number(data.demoTrialDays) || 0;
+    render();
+  }).catch(function () { /* بلا اتصال: تبقى الحصة الافتراضية */ });
+
+  /* ── أدوات ── */
+  function session() { return P.getSession('citizen'); }
+  // النسخة التجريبية: حصة اليوم ومدة التجربة (تُقرأ من /api/health)
+  var demoTrialDays = 0;
+  function trialDaysLeft(s) {
+    if (!demoTrialDays) return null;
+    var me = s && S.getUserById(s.userId);
+    // حسابات الدليل (معرّفها يبدأ بـu-demo-) لا تنتهي تجربتها، كما في الخادم
+    if (!me || String(me.id || '').indexOf('u-demo-') === 0) return null;
+    var start = Date.parse(me.createdAt || '');
+    if (!start) return null;
+    return Math.ceil((start + demoTrialDays * 86400000 - Date.now()) / 86400000);
+  }
+  function badge(st) { return '<span class="badge ' + st.cls + '">' + P.esc(st.label) + '</span>'; }
+  function prio(p) {
+    var item = P.PRIORITY[p] || P.PRIORITY.normal;
+    return '<span class="pr ' + item.cls + '">' + P.esc(item.label) + '</span>';
+  }
+  function typeLabel(t) { return P.TYPES[t] || t || '—'; }
+  function setError(id, on) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('invalid', !!on);
+  }
+
+  /* ── الدخول ── */
+  var registerMode = false;
+
+  // تبويبان لشاشة واحدة: «تسجيل الدخول» للدخول فقط، و«حساب جديد» هو مسار التسجيل الوحيد.
+  function setMode(mode) {
+    var register = mode === 'register';
+    registerMode = register;
+    document.getElementById('pending-card').hidden = true;
+    document.querySelectorAll('.tabs [data-mode]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+    document.getElementById('register-form').hidden = !register;
+    document.getElementById('login-form').hidden = register;
+    document.getElementById('google-login').hidden = register || !googleReady;
+    document.getElementById('login-sep').hidden = register || !googleReady;
+    var verify = document.getElementById('google-verify');
+    if (verify) {
+      verify.hidden = !register || !googleReady;
+      // الزر يُرسم عند ظهور حاويته أول مرة، لا وهو مخفي
+      if (!verify.hidden && !verifyButtonReady) {
+        googleButton(document.getElementById('gsi-verify'), 'signup_with');
+        verifyButtonReady = true;
+      }
+    }
+  }
+  document.querySelectorAll('.tabs [data-mode]').forEach(function (btn) {
+    btn.onclick = function () { setMode(btn.dataset.mode); };
+  });
+
+  document.getElementById('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var username = document.getElementById('lg-user').value.trim();
+    var password = document.getElementById('lg-pass').value;
+    // أولًا: جلسة حقيقية على الخادم (البيانات لا تصل من الخادم دونها)
+    var auth = (window.AppCloud && window.AppCloud.login) ? await window.AppCloud.login(username, password, 'citizen') : null;
+    if (auth && auth.ok) {
+      P.setSession('citizen', auth.session);
+      startApp();
+      return;
+    }
+    if (!auth || auth.unsupported) {
+      var result = S.login('citizen', username, password);
+      if (result.error) return P.toast(result.error, 'error');
+      P.setSession('citizen', result.session);
+      startApp();
+      return;
+    }
+    // حساب مرفوض: يُعرض سبب الرفض المقول في قيد التدقيق مع الرسالة
+    var failMessage = auth.error || 'اسم المستخدم أو كلمة المرور غير صحيحة';
+    if (auth.reason) failMessage += ' — السبب: ' + auth.reason;
+    P.toast(failMessage, 'error');
+  });
+
+  // زر «الدخول كزائر تجريبي»: الخادم ينشئ حسابًا خاصًا بهذا المتصفّح (في الديمو وحده)
+  var guestButton = document.getElementById('demo-guest');
+  guestButton.onclick = async function () {
+    if (!window.AppCloud || !window.AppCloud.demoGuest) {
+      return P.toast('الدخول كزائر تجريبي يتطلب اتصالًا بالخادم', 'error');
+    }
+    guestButton.disabled = true;
+    var guestResult = await window.AppCloud.demoGuest();
+    guestButton.disabled = false;
+    if (!guestResult || !guestResult.ok) {
+      return P.toast((guestResult && guestResult.error) || 'تعذّر إنشاء حساب الزائر التجريبي', 'error');
+    }
+    P.setSession('citizen', guestResult.session);
+    startApp();
+  };
+
+  // شاشة الطلب المعلّق: تكشف اسم المستخدم والحي فقط، بلا جلسة ولا بوابة
+  function showPending(username, district) {
+    document.getElementById('register-form').hidden = true;
+    document.getElementById('login-form').hidden = true;
+    document.getElementById('google-login').hidden = true;
+    document.getElementById('login-sep').hidden = true;
+    document.getElementById('pending-user').textContent = username;
+    document.getElementById('pending-district').textContent = district;
+    document.getElementById('pending-card').hidden = false;
+    P.toast('تم استلام طلبك — يُفعّل الحساب بعد موافقة مدير النظام');
+  }
+  document.getElementById('pending-back').onclick = function () { setMode('login'); };
+
+  /* ── الدخول والربط بحساب Google (Google Identity Services) ── */
+  var googleReady = false; // GIS محمّل ومهيّأ — تهيئة واحدة تخدم أزرار الشاشة وزر الشريط
+  var verifyButtonReady = false;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.defer = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('تعذّر تحميل خدمة دخول Google')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // رمز Google يُحفظ في الذاكرة وحدها (لا localStorage ولا كوكي)، ويُمسح بعد التسجيل.
+  var googleCredential = null;
+
+  // قراءة البريد من رمز Google للعرض فقط؛ التحقّق الرسمي على الخادم.
+  function googleEmail(credential) {
+    try {
+      var part = String(credential).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (part.length % 4) part += '=';
+      var bin = atob(part);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var info = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      return String(info.email || '').trim().toLowerCase();
+    } catch (e) { return ''; }
+  }
+
+  // داخل التسجيل: Google تثبت ملكية البريد فقط، والاسم يبقى ما كتبه المواطن.
+  function applyGoogleEmail(credential) {
+    var email = googleEmail(credential);
+    if (!email) return P.toast('تعذّر قراءة بريد حساب Google — أعد المحاولة', 'error');
+    googleCredential = credential;
+    var input = document.getElementById('rg-email');
+    input.value = email;
+    input.readOnly = true;
+    setError('f-email', false);
+    var note = document.getElementById('google-verified');
+    note.hidden = false;
+    note.textContent = '✅ تم التحقّق من ' + email + ' — اكتب اسمك وبياناتك بنفسك. لا يُؤخذ اسمك من Google.';
+    document.getElementById('google-reset').hidden = false;
+    document.getElementById('rg-name').focus();
+  }
+
+  function clearGoogleEmail() {
+    googleCredential = null;
+    var input = document.getElementById('rg-email');
+    input.readOnly = false;
+    input.value = '';
+    document.getElementById('google-verified').hidden = true;
+    document.getElementById('google-reset').hidden = true;
+  }
+  document.getElementById('google-reset').onclick = clearGoogleEmail;
+
+  // GIS يعرف callback واحدًا لكل client_id: استدعاء initialize ثانٍ يستبدل الأول.
+  // لذلك تُهيّأ المكتبة مرة واحدة، ويوزّع الـcallback الواحد العمل حسب الحالة.
+  async function googleSetup() {
+    if (googleReady) return true;
+    if (!window.AppCloud || !window.AppCloud.authProviders) return false;
+    var info = await window.AppCloud.authProviders();
+    var clientId = (info && info.google && info.google.clientId) || '';
+    if (!clientId) return false; // الخادم بلا GOOGLE_CLIENT_ID: يبقى الدخول بكلمة المرور
+    try {
+      await loadScript('https://accounts.google.com/gsi/client');
+    } catch (err) {
+      return false; // بلا اتصال: يبقى نموذج كلمة المرور متاحًا
+    }
+    if (!window.google || !window.google.accounts) return false;
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: onGoogleCredential,
+      ux_mode: 'popup',
+      auto_select: false
+    });
+    googleReady = true;
+    return true;
+  }
+
+  function googleButton(container, text) {
+    window.google.accounts.id.renderButton(container, {
+      type: 'standard',
+      theme: 'outline',
+      size: 'large',
+      shape: 'pill',
+      locale: 'ar',
+      width: 300,
+      text: text
+    });
+  }
+
+  // callback واحد لأزرار Google الثلاثة: إثبات البريد في التسجيل، الدخول، أو الربط من داخل البوابة
+  function onGoogleCredential(response) {
+    if (!response || !response.credential) {
+      return P.toast('لم يكتمل التحقّق بحساب Google — أعد المحاولة', 'error');
+    }
+    if (session()) return linkGoogleAccount(response.credential);
+    if (registerMode) return applyGoogleEmail(response.credential);
+    return googleSignIn(response.credential);
+  }
+
+  async function googleSignIn(credential) {
+    var result = await window.AppCloud.googleLogin(credential);
+    if (result && result.ok) {
+      P.setSession('citizen', result.session);
+      startApp();
+      return;
+    }
+    // لا إنشاء تلقائي للحساب: نوجّه إلى مسار التسجيل الواحد
+    if (result && result.code === 'NOT_REGISTERED') {
+      setMode('register');
+      return P.toast('لا يوجد حساب بهذا البريد — أكمل بيانات التسجيل ثم تحقّق من بريدك بحساب Google', 'error');
+    }
+    var failMessage = (result && result.error) || 'تعذّر الدخول بحساب Google';
+    if (result && result.reason) failMessage += ' — السبب: ' + result.reason;
+    P.toast(failMessage, 'error');
+  }
+
+  async function setupGoogleLogin() {
+    if (!(await googleSetup())) return;
+    googleButton(document.getElementById('gsi-button'), 'continue_with');
+    setMode(registerMode ? 'register' : 'login');
+  }
+  setupGoogleLogin();
+
+  /* ── ربط بريد حساب مسجّل بكلمة مرور بحساب Google من داخل البوابة (اختياري) ──
+     يثبت أن البريد للحساب، ويُفعّل الدخول بزر Google، ولا يمسّ الاسم. */
+  var linkBanner = document.getElementById('google-link-banner');
+  var linkButtonReady = false;
+  var linkDismissed = false;
+
+  document.getElementById('google-link-close').onclick = function () {
+    linkDismissed = true;
+    linkBanner.hidden = true;
+  };
+
+  async function linkGoogleAccount(credential) {
+    var button = document.getElementById('gsi-link');
+    button.hidden = true; // يمنع طلب ربط ثانٍ بنقرتين متتاليتين
+    var result = await window.AppCloud.linkGoogle(credential);
+    if (!result || !result.ok) {
+      button.hidden = false;
+      return P.toast((result && result.error) || 'تعذّر ربط حساب Google', 'error');
+    }
+    if (result.session) P.setSession('citizen', result.session);
+    linkDismissed = true;
+    linkBanner.hidden = true; // الشريط يختفي بعد الربط ويبقى الزر داخل شاشة الدخول
+    P.toast('✅ تم ربط بريدك بحساب Google — يمكنك الدخول بزر Google، واسمك باقٍ كما كتبته');
+  }
+
+  async function setupGoogleLink() {
+    var s = session();
+    var user = s ? S.getUserById(s.userId) : null;
+    if (!s || !user || user.role !== 'citizen' || user.emailVerified === true || linkDismissed) {
+      linkBanner.hidden = true;
+      return;
+    }
+    if (!(await googleSetup())) {
+      linkBanner.hidden = true; // بلا تهيئة Google: لا شريط فارغ
+      return;
+    }
+    linkBanner.hidden = false; // قبل الرسم: زر Google لا يُرسم داخل حاوية مخفية
+    if (!linkButtonReady) {
+      googleButton(document.getElementById('gsi-link'), 'continue_with');
+      linkButtonReady = true;
+    }
+  }
+
+  document.getElementById('register-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name = document.getElementById('rg-name').value.trim();
+    var user = document.getElementById('rg-user').value.trim();
+    var phone = document.getElementById('rg-phone').value;
+    var email = document.getElementById('rg-email').value.trim();
+    var district = document.getElementById('rg-district').value;
+    var pass = document.getElementById('rg-pass').value;
+
+    setError('f-name', name.length < 3);
+    setError('f-user', !/^[a-z0-9._-]{3,30}$/.test(user.toLowerCase()));
+    setError('f-phone', !P.isValidPhone(phone));
+    setError('f-email', !P.isValidEmail(email));
+    setError('f-district', !district);
+    setError('f-pass', pass.length < 6);
+    if (name.length < 3 || !/^[a-z0-9._-]{3,30}$/.test(user.toLowerCase()) ||
+        !P.isValidPhone(phone) || !P.isValidEmail(email) || !district || pass.length < 6) {
+      return P.toast('يرجى تصحيح الحقول المظللة', 'error');
+    }
+
+    if (googleReady && !googleCredential) {
+      return P.toast('اضغط «التحقّق بحساب Google» أولًا لإتمام التسجيل', 'error');
+    }
+
+    var photo = null;
+    var file = document.getElementById('rg-photo').files[0];
+    if (file) {
+      try { photo = (await P.compressImage(file)).dataUrl; }
+      catch (err) { return P.toast(err.message, 'error'); }
+    }
+
+    var input = {
+      fullName: name, username: user, phone: phone, email: email,
+      address: district, password: pass, photo: photo,
+      // رمز Google (إن وُجد) يثبت ملكية البريد فقط؛ الاسم والعنوان والهاتف مما كتبه المواطن
+      credential: googleCredential || ''
+    };
+    var result = (window.AppCloud && window.AppCloud.register)
+      ? await window.AppCloud.register(input)
+      : { unsupported: true };
+    if (result.unsupported) result = S.registerCitizen(input);
+    if (result.error) return P.toast(result.error, 'error');
+    googleCredential = null; // لا يبقى رمز Google في الذاكرة بعد التسجيل
+    // طلب معلّق: لا جلسة ولا بوابة حتى يعتمده مدير النظام
+    if (result.pending) return showPending(user, district);
+    P.setSession('citizen', result.session);
+    P.toast('تم إنشاء حسابك بنجاح 🎉');
+    startApp();
+  });
+
+  /* ── صورة الملف الشخصي (R2) في الشريط العلوي: تُخدَم من /api/file ولصاحبها فقط ── */
+  function renderProfilePhoto() {
+    var s = session();
+    var el = document.getElementById('me-photo');
+    if (!s || !el) return;
+    var user = S.getUserById(s.userId);
+    var citizen = s.citizenId ? S.getCitizenById(s.citizenId) : null;
+    var photo = (user && user.photo) || (citizen && citizen.photo) || null;
+    el.innerHTML = photo
+      ? '<img src="' + P.esc(photo) + '" alt="الصورة الشخصية">'
+      : '🏛️';
+  }
+
+  /* ── تشغيل التطبيق ── */
+  function startApp() {
+    var s = session();
+    if (!s) {
+      elLogin.hidden = false;
+      elApp.hidden = true;
+      return;
+    }
+    elLogin.hidden = true;
+    elApp.hidden = false;
+    document.getElementById('who-name').textContent = s.fullName || s.username;
+    renderProfilePhoto();
+    state.gps = null;
+    state.photo = null;
+    go('home');
+    setupGoogleLink().catch(function () {});
+  }
+
+  function go(tab) {
+    state.tab = tab;
+    elNav.querySelectorAll('button[data-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    render();
+  }
+
+  elNav.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-tab]');
+    if (btn) go(btn.dataset.tab);
+  });
+
+  elBell.onclick = function () { P.markAllRead(session().userId); go('notifications'); };
+
+  document.getElementById('logout').onclick = async function () {
+    P.setSession('citizen', null);
+    if (window.AppCloud && window.AppCloud.logout) await window.AppCloud.logout();
+    location.reload();
+  };
+
+  /* ── التزامن بين الصفحات ── */
+  P.onChange(function () {
+    var s = session();
+    if (!s) return;
+    updateBell();
+    renderProfilePhoto();
+    var modalOpen = document.getElementById('modal-root').children.length > 0;
+    if (!modalOpen && (state.tab === 'home' || state.tab === 'mine' || state.tab === 'notifications')) {
+      render();
+    }
+  });
+
+  function updateBell() {
+    var s = session();
+    if (!s) return;
+    var n = S.unreadCount(s.userId);
+    elBellCount.hidden = n === 0;
+    elBellCount.textContent = n;
+    var nb = document.getElementById('nav-badge');
+    if (nb) nb.innerHTML = n ? ' <b class="badge b-rejected">' + n + '</b>' : '';
+  }
+
+  /* ── العرض ── */
+  function render() {
+    var s = session();
+    if (!s) return;
+    updateBell();
+    if (state.tab === 'home') return renderHome(s);
+    if (state.tab === 'new') return renderNew(s);
+    if (state.tab === 'mine') return renderMine(s);
+    if (state.tab === 'notifications') return renderNotifications(s);
+  }
+
+  function itemHTML(c) {
+    var att = c.attachments && c.attachments[0];
+    var thumb = att
+      ? '<img class="thumb" src="' + (att.url || att.dataUrl) + '" alt="صورة المشكلة">'
+      : '<div class="thumb empty">📄</div>';
+    return '<div class="item" data-open="' + c.id + '">' + thumb +
+      '<div class="body">' +
+        '<h3><span class="ref">' + P.esc(c.referenceNo) + '</span> ' + badge(S.statusOf(c)) + '</h3>' +
+        '<p>' + P.esc(typeLabel(c.type)) + ' — ' + P.esc((c.description || '').slice(0, 90)) + '</p>' +
+        '<small class="hint">📍 ' + P.esc(c.location || '—') + '</small>' +
+      '</div>' +
+      '<div class="meta">' + prio(c.priority) + (P.slaBadgeHTML ? P.slaBadgeHTML(c) : '') + '<small>' + P.fmtDate(c.createdAt) + '</small></div>' +
+    '</div>';
+  }
+
+  function bindItems() {
+    elView.querySelectorAll('[data-open]').forEach(function (el) {
+      el.onclick = function () { openDetail(el.dataset.open); };
+    });
+  }
+
+  function renderHome(s) {
+    var list = S.visibleFor(s);
+    var open = list.filter(function (c) { return c.status === 'new' || c.status === 'in_progress'; });
+    var pending = list.filter(function (c) { return c.status === 'resolved' && c.solutionApproval === 'pending'; });
+    var solved = list.filter(function (c) { return c.status === 'archived' || (c.status === 'resolved' && c.solutionApproval !== 'pending'); });
+    var rejected = list.filter(function (c) { return c.status === 'rejected'; });
+    var latest = list.slice(0, 4);
+    var unread = S.notificationsFor(s.userId).filter(function (n) { return !n.read; }).slice(0, 3);
+
+    elView.innerHTML =
+      '<div class="hero">' +
+        '<h2>مرحبًا، ' + P.esc(s.fullName) + ' 👋</h2>' +
+        '<p>من هنا تُدرج مشكلة حيّك — ' + (S.dailyLimit() > 1 ? S.dailyLimit() + ' طلبات كل يوم' : 'مشكلة واحدة كل يوم') + ' — وتتابع ردّ المصلحة المكلّفة على طلبك.</p>' +
+        '<div class="hero-stats">' +
+          '<div><b>' + P.fmtNum(list.length) + '</b><span>إجمالي شكاواي</span></div>' +
+          '<div><b>' + P.fmtNum(open.length) + '</b><span>قيد المعالجة</span></div>' +
+          '<div><b>' + P.fmtNum(solved.length) + '</b><span>تم حلّها</span></div>' +
+          '<div><b>' + P.fmtNum(rejected.length) + '</b><span>مرفوضة</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="page-head"><div><h2>آخر الطلبات</h2><p>اضغط على أي طلب لعرض تفاصيله والمحادثة.</p></div>' +
+        '<button class="btn btn-primary" data-go="new">+ شكوى جديدة</button></div>' +
+      (pending.length ? '<div class="note" style="margin-bottom:12px">⏳ لديك ' + pending.length + ' طلب بانتظار مصادقة مدير المصلحة على الحل.</div>' : '') +
+      '<div class="list">' + (latest.length ? latest.map(itemHTML).join('') : '<div class="card empty"><span class="big">📭</span>لم تقدّم أي شكوى بعد.</div>') + '</div>' +
+      (unread.length ? '<div class="card card-pad" style="margin-top:16px"><div class="panel-title">🔔 إشعارات غير مقروءة</div>' +
+        unread.map(function (n) {
+          return '<div class="notif unread"><span class="dot"></span><div><b>' + P.esc(n.message) + '</b><small>' + P.fmtDateTime(n.createdAt) + '</small></div></div>';
+        }).join('') +
+        '<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-go="notifications">كل الإشعارات</button></div>' : '');
+
+    var goBtn = elView.querySelector('[data-go="new"]');
+    if (goBtn) goBtn.onclick = function () { go('new'); };
+    var allBtn = elView.querySelector('[data-go="notifications"]');
+    if (allBtn) allBtn.onclick = function () { go('notifications'); };
+    bindItems();
+  }
+
+  function renderNew(s) {
+    var used = S.filedCountToday(s);
+    var quota = S.dailyLimit();
+    var trial = trialDaysLeft(s);
+    if (trial !== null && trial <= 0) {
+      elView.innerHTML =
+        '<div class="page-head"><div><h2>📝 تقديم شكوى جديدة</h2><p>انتهت مدة التجربة لحسابك.</p></div></div>' +
+        '<div class="card empty"><span class="big">⌛</span>انتهت مدة التجربة (' + demoTrialDays + ' أيام من إنشاء الحساب) — أنشئ حسابًا جديدًا لتجربة جديدة.</div>';
+      return;
+    }
+    if (used >= quota) {
+      elView.innerHTML =
+        '<div class="page-head"><div><h2>📝 تقديم شكوى جديدة</h2><p>حصة اليوم: ' + quota + (quota > 1 ? ' طلبات' : ' طلب') + ' لكل حي.</p></div></div>' +
+        '<div class="card empty"><span class="big">🗓️</span>' + (quota > 1
+          ? 'بلغت حصة اليوم (' + quota + ' طلبات) — يمكنك إدراج طلبات جديدة غدًا.'
+          : 'أدرجتَ مشكلة اليوم بالفعل — يمكنك إدراج مشكلة جديدة غدًا.') + '</div>';
+      return;
+    }
+    elView.innerHTML =
+      '<div class="page-head"><div><h2>📝 تقديم شكوى جديدة</h2><p>اشرح المشكلة، أرفق صورة، وحدّد موقعها بدقة.</p>' +
+        (quota > 1 ? '<p>🗓️ حصة اليوم: ' + used + ' من ' + quota + (trial !== null ? ' — متبقٍ من التجربة: ' + trial + ' يومًا' : '') + '</p>' : '') +
+        '</div></div>' +
+      '<div class="card card-pad card-form">' +
+        '<form id="complaint-form" class="form-grid" novalidate>' +
+          '<div class="grid2">' +
+            '<div class="field" id="c-type"><label for="cp-type">نوع المشكلة <span class="req">*</span></label>' +
+              '<select id="cp-type"><option value="">اختر النوع</option>' +
+              Object.keys(P.TYPES).map(function (k) { return '<option value="' + k + '">' + P.esc(P.TYPES[k]) + '</option>'; }).join('') +
+              '</select><small class="err">يرجى اختيار نوع المشكلة</small></div>' +
+            '<div class="field"><label for="cp-priority">الأولوية</label>' +
+              '<select id="cp-priority">' +
+              Object.keys(P.PRIORITY).map(function (k) { return '<option value="' + k + '"' + (k === 'normal' ? ' selected' : '') + '>' + P.esc(P.PRIORITY[k].label) + '</option>'; }).join('') +
+              '</select></div>' +
+          '</div>' +
+          '<div class="field" id="c-desc"><label for="cp-desc">وصف المشكلة <span class="req">*</span></label>' +
+            '<textarea id="cp-desc" placeholder="اشرح المشكلة ومكانها وأثرها عليك…"></textarea>' +
+            '<small class="err">يرجى وصف المشكلة (15 حرفًا على الأقل)</small></div>' +
+          '<div class="field"><label>الحي / العنوان (مسجّل في حسابك)</label>' +
+            '<div id="cp-district-display" class="district-locked">—</div></div>' +
+          '<div class="field"><label for="cp-landmark">علامة مميزة (اختياري)</label>' +
+            '<input id="cp-landmark" placeholder="مثال: قرب المسجد العتيق"></div>' +
+          '<div class="form-section">' +
+            '<div class="panel-title">📍 الموقع الجغرافي <span class="req">*</span></div>' +
+            '<div class="gps-box">' +
+              '<button type="button" class="btn btn-ghost" id="gps-btn">📡 تحديد موقعي تلقائيًا</button>' +
+              '<span class="gps-status" id="gps-status">لم يتم تحديد الموقع بعد</span>' +
+            '</div>' +
+            '<div class="grid2" style="margin-top:10px">' +
+              '<div class="field"><label for="cp-lat">خط العرض (اختياري)</label><input id="cp-lat" dir="ltr" inputmode="decimal" placeholder="35.6969"></div>' +
+              '<div class="field"><label for="cp-lng">خط الطول (اختياري)</label><input id="cp-lng" dir="ltr" inputmode="decimal" placeholder="-0.6331"></div>' +
+            '</div>' +
+            '<div id="gps-preview"></div>' +
+          '</div>' +
+          '<div class="form-section">' +
+            '<div class="panel-title">📷 صورة المشكلة <span class="req">*</span></div>' +
+            '<label class="photo-drop" for="cp-photo">اضغط لاختيار صورة من جهازك أو التقط صورة مباشرة<br><small>JPG / PNG — تُضغط الصورة تلقائيًا</small></label>' +
+            '<input id="cp-photo" type="file" accept="image/*" capture="environment" hidden>' +
+            '<div class="photo-preview" id="photo-preview"></div>' +
+          '</div>' +
+          '<button type="submit" class="btn btn-primary btn-block" id="cp-submit">إرسال الشكوى إلى المصلحة</button>' +
+        '</form>' +
+      '</div>';
+
+    var gpsBtn = document.getElementById('gps-btn');
+    var gpsStatus = document.getElementById('gps-status');
+    var gpsPreview = document.getElementById('gps-preview');
+
+    gpsBtn.onclick = function () {
+      gpsBtn.disabled = true;
+      gpsStatus.textContent = 'جارٍ تحديد الموقع…';
+      P.getGPS().then(function (gps) {
+        state.gps = gps;
+        gpsStatus.textContent = '✅ تم تحديد الموقع (دقة ' + Math.round(gps.accuracy || 0) + ' م)';
+        gpsStatus.className = 'gps-status ok';
+        document.getElementById('cp-lat').value = gps.latitude.toFixed(6);
+        document.getElementById('cp-lng').value = gps.longitude.toFixed(6);
+        gpsPreview.innerHTML = P.mapHTML(gps);
+      }).catch(function (err) {
+        gpsStatus.textContent = '⚠️ ' + err.message;
+        gpsStatus.className = 'gps-status';
+        P.toast(err.message, 'warning');
+      }).then(function () { gpsBtn.disabled = false; });
+    };
+
+    var photoInput = document.getElementById('cp-photo');
+    photoInput.onchange = async function () {
+      var file = photoInput.files[0];
+      if (!file) { state.photo = null; document.getElementById('photo-preview').innerHTML = ''; return; }
+      try {
+        var att = await P.compressImage(file);
+        state.photo = att;
+        document.getElementById('photo-preview').innerHTML = '<img src="' + att.dataUrl + '" alt="معاينة صورة المشكلة">';
+      } catch (err) {
+        state.photo = null;
+        P.toast(err.message, 'error');
+      }
+    };
+
+    // عرض الحي المسجّل في الحساب (غير قابل للتعديل — مضمن في التسجيل)
+    var districtDisplay = document.getElementById('cp-district-display');
+    if (districtDisplay) {
+      var ss = session();
+      var cc = (ss && ss.citizenId) ? S.getCitizenById(ss.citizenId) : null;
+      districtDisplay.textContent = (cc && cc.address) || '— (لم يُحدَّد في حسابك)';
+    }
+
+    document.getElementById('complaint-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      // نقرة مزدوجة أو Enter متكرر: لا نُنشئ طلبين ولا نُرسل الدفعة مرتين
+      if (state.submitting) return;
+      var type = document.getElementById('cp-type').value;
+      var description = document.getElementById('cp-desc').value.trim();
+      var s2 = session();
+      var c = (s2 && s2.citizenId) ? S.getCitizenById(s2.citizenId) : null;
+      var district = (c && c.address) || '';
+      var landmark = document.getElementById('cp-landmark').value.trim();
+      var manualGPS = state.gps || P.normalizeGPS(document.getElementById('cp-lat').value, document.getElementById('cp-lng').value);
+
+      setError('c-type', !type);
+      setError('c-desc', description.length < 15);
+      if (!district) return P.toast('لم يُحدَّد حيّك في حسابك — راجع مدير النظام', 'error');
+      if (!type || description.length < 15) return P.toast('يرجى إكمال الحقول المظللة', 'error');
+      if (!manualGPS) return P.toast('يرجى تحديد الموقع الجغرافي أو إدخال الإحداثيات', 'warning');
+      if (!state.photo) return P.toast('يرجى إرفاق صورة للمشكلة', 'warning');
+
+      state.submitting = true;
+      var btn = document.getElementById('cp-submit');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال إلى المصلحة…'; }
+      try {
+        var result = S.createComplaint(s2, {
+          type: type,
+          priority: document.getElementById('cp-priority').value,
+          description: description,
+          location: district + (landmark ? ' — ' + landmark : ''),
+          gps: manualGPS,
+          attachments: [state.photo]
+        });
+        if (result.error) return P.toast(result.error, 'error');
+
+        // لا نعلن النجاح إلا بعد تأكيد الخادم أن الشكوى حُفظت في قاعدة المصلحة
+        var stored = !window.AppCloud || await window.AppCloud.waitForAccepted(result.complaint.id, 12000);
+        if (!stored) {
+          // رفض صريح من الخادم (سقف المساحة أو طلب يومي مكرر): يُعرض السبب
+          // للمواطن فورًا، ويُزال الطلب من جهازه، ويبقى إشعار الرفض في لوحة إشعاراته.
+          var rejection = (window.AppCloud && window.AppCloud.rejectionFor)
+            ? window.AppCloud.rejectionFor(result.complaint.id) : null;
+          if (rejection) {
+            P.modal('⛔ رُفض تقديم الطلب',
+              '<div class="note danger">' + P.esc(rejection.error) + '</div>' +
+              '<p class="hint" style="margin-top:12px">لم يُحفظ الطلب في قاعدة المصلحة ولم يُخصَّص له رقم. ' +
+              'ستجد إشعار الرفض أيضًا في صفحة «الإشعارات».</p>');
+            go('notifications');
+            return;
+          }
+          return P.toast('لم تصل الشكوى إلى المصلحة — تحقق من الاتصال أو أعد تسجيل الدخول ثم حاول مجددًا', 'error');
+        }
+
+        var sent = S.getComplaint(result.complaint.id) || result.complaint;
+        state.photo = null;
+        state.gps = null;
+        P.toast('تم إرسال شكواك برقم ' + sent.referenceNo + ' ✅');
+        go('mine');
+      } finally {
+        // الإرسال المزدوج يُرفض من أوله، والقفل يُرفع دائمًا حتى لا يعلق النموذج
+        state.submitting = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      }
+    });
+  }
+
+  function renderMine(s) {
+    var list = S.visibleFor(s);
+    var filter = state.filter || '';
+    var filtered = filter ? list.filter(function (c) { return c.status === filter; }) : list;
+    elView.innerHTML =
+      '<div class="page-head"><div><h2>📋 شكاواي</h2><p>' + P.fmtNum(list.length) + ' طلب — اضغط على الطلب للتفاصيل والمحادثة.</p></div>' +
+        '<button class="btn btn-primary" data-go="new">+ شكوى جديدة</button></div>' +
+      '<div class="filters">' +
+        '<select id="mine-filter"><option value="">كل الحالات</option>' +
+        Object.keys(P.STATUS).map(function (k) {
+          return '<option value="' + k + '"' + (filter === k ? ' selected' : '') + '>' + P.esc(P.STATUS[k].label) + '</option>';
+        }).join('') + '</select>' +
+      '</div>' +
+      '<div class="list">' + (filtered.length ? filtered.map(itemHTML).join('') : '<div class="card empty"><span class="big">🔍</span>لا توجد طلبات مطابقة.</div>') + '</div>';
+
+    var f = document.getElementById('mine-filter');
+    f.onchange = function () { state.filter = f.value; renderMine(s); };
+    var btn = elView.querySelector('[data-go="new"]');
+    if (btn) btn.onclick = function () { go('new'); };
+    bindItems();
+  }
+
+  function renderNotifications(s) {
+    var items = S.notificationsFor(s.userId);
+    elView.innerHTML =
+      '<div class="page-head"><div><h2>🔔 الإشعارات</h2><p>قرارات المصلحة ورسائلها بشأن طلباتك.</p></div>' +
+        (items.length ? '<button class="btn btn-ghost" id="mark-all">تعليم الكل كمقروء</button>' : '') + '</div>' +
+      '<div class="card" id="push-card" style="display:none">' +
+        '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+          '<div><b>📱 إشعارات الهاتف</b><br><small data-push-note>استقبل تنبيهًا على هاتفك عند ردّ المصلحة أو تغيّر حالة طلبك.</small></div>' +
+          '<button class="btn btn-primary btn-sm" id="push-toggle" type="button">تفعيل</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        (items.length ? items.map(function (n) {
+          return '<div class="notif ' + (n.read ? 'read' : 'unread') + '" data-notif="' + n.id + '"' +
+            (n.complaintId ? ' data-open-complaint="' + n.complaintId + '"' : '') + '>' +
+            '<span class="dot"></span><div style="flex:1"><b>' + P.esc(n.message) + '</b>' +
+            '<small>' + P.fmtDateTime(n.createdAt) + (n.complaintId ? ' — اضغط لعرض الطلب' : '') + '</small></div></div>';
+        }).join('') : '<div class="empty"><span class="big">🔕</span>لا توجد إشعارات بعد.</div>') +
+      '</div>';
+
+    var mark = document.getElementById('mark-all');
+    if (mark) mark.onclick = function () { S.markAllRead(s.userId); render(); P.toast('تم تعليم كل الإشعارات كمقروءة'); };
+
+    // تفعيل إشعارات الهاتف: يظهر الزر إن كان الخادم مهيّأ والجهاز يدعمها
+    if (window.AppPush) {
+      window.AppPush.mount(document.getElementById('push-card'), document.getElementById('push-toggle'));
+    }
+
+    elView.querySelectorAll('[data-notif]').forEach(function (el) {
+      el.onclick = function () {
+        S.markRead(el.dataset.notif);
+        if (el.dataset.openComplaint) openDetail(el.dataset.openComplaint);
+        else render();
+      };
+    });
+  }
+
+  /* ── تفاصيل الطلب ── */
+  function openDetail(id) {
+    var s = session();
+    var c = S.getComplaint(id);
+    if (!c || !S.canView(s, c)) return P.toast('غير مصرّح لك بهذا الطلب', 'error');
+
+    var citizen = S.citizenOf(c);
+    var st = S.statusOf(c);
+    var messages = (c.comments || []).filter(function (m) { return !m.isInternal; });
+
+    var html =
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
+        badge(st) + prio(c.priority) + (P.slaBadgeHTML ? P.slaBadgeHTML(c) : '') +
+        '<span class="badge b-new">' + P.esc(typeLabel(c.type)) + '</span>' +
+        '<span class="badge b-archived">' + P.esc(c.referenceNo) + '</span>' +
+      '</div>' +
+      '<div class="detail-grid">' +
+        '<div>' +
+          '<div class="panel-title">📄 وصف المشكلة</div>' +
+          '<div class="note">' + P.esc(c.description) + '</div>' +
+          (c.solutionApproval === 'approved' && c.solution ?
+            '<div class="panel-title" style="margin-top:16px">✅ الحل المعتمد</div>' +
+            '<div class="note success">' + P.esc(c.solution.note) + '</div>' +
+            '<img src="' + c.solution.photo + '" alt="صورة حل المشكلة" style="width:100%;max-width:340px;border-radius:12px;border:1px solid var(--c-border);margin-top:8px">' : '') +
+          (c.solutionApproval === 'pending' ?
+            '<div class="note" style="margin-top:16px">⏳ قدّم رئيس المصلحة حلًا للطلب، وهو بانتظار مصادقة مدير المصلحة.</div>' : '') +
+          (c.status === 'rejected' && c.rejectedReason ?
+            '<div class="panel-title" style="margin-top:16px">⛔ سبب الرفض</div>' +
+            '<div class="note danger">' + P.esc(c.rejectedReason) + '</div>' : '') +
+          (c.redoReason && c.status === 'in_progress' ?
+            '<div class="panel-title" style="margin-top:16px">🔄 إعادة للمعالجة</div>' +
+            '<div class="note danger">' + P.esc(c.redoReason) + '</div>' : '') +
+          (c.attachments && c.attachments.length ?
+            '<div class="panel-title" style="margin-top:16px">🖼️ صورة المشكلة</div>' +
+            '<div class="photo-preview">' + c.attachments.map(function (a) {
+              var src = a.url || a.dataUrl;
+              return '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="صورة المشكلة"></a>';
+            }).join('') + '</div>' : '') +
+          (c.gps ? '<div class="panel-title" style="margin-top:16px">📍 موقع المشكلة</div>' + P.mapHTML(c.gps) : '') +
+          '<div class="panel-title" style="margin-top:18px">💬 المحادثة مع المصلحة (' + messages.length + ')</div>' +
+          '<div class="thread">' +
+            (messages.length ? messages.map(function (m) {
+              return '<div class="bubble"><header><b>' + P.esc(m.userName || 'المصلحة') + '</b><span>' + P.fmtDateTime(m.createdAt) + '</span></header><p>' + P.esc(m.text) + '</p></div>';
+            }).join('') : '<small class="hint">لا توجد رسائل بعد — يمكنك كتابة رسالة للمصلحة.</small>') +
+          '</div>' +
+          '<div class="composer">' +
+            '<input type="text" id="msg-text" placeholder="اكتب رسالة إلى المصلحة…">' +
+            '<button class="btn btn-primary btn-sm" id="msg-send">إرسال</button>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="panel-title">👤 بياناتي</div>' +
+          '<div class="kv"><span>الاسم</span><b>' + P.esc(citizen.fullName || '—') + '</b></div>' +
+          '<div class="kv"><span>الهاتف</span><b dir="ltr">' + P.esc(citizen.phone || '—') + '</b></div>' +
+          '<div class="kv"><span>البريد</span><b dir="ltr">' + P.esc(citizen.email || '—') + '</b></div>' +
+          '<div class="kv"><span>الحي</span><b>' + P.esc(c.location || '—') + '</b></div>' +
+          '<div class="kv"><span>تاريخ الإرسال</span><b>' + P.fmtDateTime(c.createdAt) + '</b></div>' +
+          '<div class="kv"><span>المصلحة</span><b>' + P.esc(c.department || 'لم تُوجَّه بعد') + '</b></div>' +
+          '<div class="kv"><span>رئيس المصلحة</span><b>' + P.esc(c.assignedToName || (c.assignedTo ? (S.getUserById(c.assignedTo) || {}).fullName : '—') || '—') + '</b></div>' +
+          ((c.status === 'new' || c.status === 'in_progress') ? '<div class="kv"><span>موعد SLA</span><b>' + P.esc(P.slaCountdown ? P.slaCountdown(c.status === 'new' ? c.slaResponseDueAt : c.slaResolutionDueAt) : '') + ' — ' + P.fmtDateTime(c.status === 'new' ? c.slaResponseDueAt : c.slaResolutionDueAt) + '</b></div>' : '') +
+          (c.resolvedAt ? '<div class="kv"><span>تاريخ الحل</span><b>' + P.fmtDateTime(c.resolvedAt) + '</b></div>' : '') +
+          (c.redoCount ? '<div class="kv"><span>مرات الإعادة</span><b>' + c.redoCount + '</b></div>' : '') +
+        '</div>' +
+      '</div>';
+
+    P.modal('الطلب ' + c.referenceNo, html);
+
+    document.getElementById('msg-send').onclick = function () {
+      var text = document.getElementById('msg-text').value;
+      var result = S.addComment(s, c.id, text, false);
+      if (result.error) return P.toast(result.error, 'error');
+      P.toast('تم إرسال رسالتك');
+      openDetail(c.id);
+    };
+    document.getElementById('msg-text').onkeydown = function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('msg-send').click(); }
+    };
+  }
+
+  /* ── تحديث شارات SLA دوريًا ── */
+  setInterval(function () {
+    document.querySelectorAll('.sla-badge[data-cid]').forEach(function (el) {
+      var c = S.getComplaint(el.dataset.cid);
+      if (!c) return;
+      var html = P.slaBadgeHTML(c);
+      if (html) el.outerHTML = html;
+      else el.remove();
+    });
+  }, 30000);
+
+  /* ── الإقلاع ── */
+  (async function boot() {
+    // ننتظر المزامنة الأولى حتى تصل أحدث بيانات الخادم قبل عرض الواجهة
+    if (window.AppCloud && window.AppCloud.ready) {
+      try { await window.AppCloud.ready(); } catch (e) { /* متابعة بدون خادم */ }
+    }
+    var me = null;
+    if (window.AppCloud && window.AppCloud.session) {
+      me = await window.AppCloud.session();
+      if (me && me.ok && me.session && me.session.role === 'citizen') {
+        P.setSession('citizen', me.session);
+      } else if (me && me.ok === false) {
+        P.setSession('citizen', null);
+      }
+    }
+    P.startWatching();
+    startApp();
+  })();
+
+  // انتهت الجلسة على الخادم: أخفِ البيانات المحلية واطلب الدخول من جديد
+  window.addEventListener('app-cloud-auth-lost', function () {
+    if (!P.getSession('citizen')) return;
+    P.setSession('citizen', null);
+    location.reload();
+  });
+})();
+</script>
+<script>
+  // تسجيل Service Worker: شرط عرض «تثبيت التطبيق» على أندرويد (لا يخزّن شيئًا)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () { /* التثبيت غير متاح */ });
+    });
+  }
+</script>
+</body>
+</html>
