@@ -23,13 +23,18 @@ jobs:
           echo "dir=$dir" >> $GITHUB_OUTPUT
       - name: Integrity check
         run: node scripts/check-backup-integrity.js "${{ steps.backup.outputs.dir }}"
-      - name: Check required secret
+      - name: Check accounts secret (if needed)
         env:
           BACKUP_ACCOUNTS_PASSPHRASE: ${{ secrets.BACKUP_ACCOUNTS_PASSPHRASE }}
         run: |
-          if [ -z "$BACKUP_ACCOUNTS_PASSPHRASE" ]; then
-            echo "BACKUP_ACCOUNTS_PASSPHRASE secret is required for restore tests" >&2
-            exit 1
+          backup_dir="${{ steps.backup.outputs.dir }}"
+          if [ -f "$backup_dir/accounts-encrypted.json" ]; then
+            if [ -z "$BACKUP_ACCOUNTS_PASSPHRASE" ]; then
+              echo "BACKUP_ACCOUNTS_PASSPHRASE secret is required for backups with accounts" >&2
+              exit 1
+            fi
+          else
+            echo "No accounts-encrypted.json in backup; skipping secret check (data-only fixture)"
           fi
       - name: Restore test
         env:
