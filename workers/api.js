@@ -2067,16 +2067,12 @@ async function runAutoBackup(env) {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { sha256: hashHex }
     });
-    await env.FILES.put(key + '.sha256', hashHex + '  ' + key.split('/').pop() + '\n', {
-      httpMetadata: { contentType: 'text/plain; charset=utf-8' }
-    });
-    await bumpFileEstimate(env, payload.body.length + hashHex.length + 16, 2);
+    await bumpFileEstimate(env, payload.body.length, 1);
 
     const list = await listAutoBackups(env);
     const extra = list.slice(AUTO_BACKUP_KEEP);
     for (const item of extra) {
       await env.FILES.delete(item.key);
-      await env.FILES.delete(item.key + '.sha256');
       await bumpFileEstimate(env, -item.size, -1);
     }
     return { key: key, counts: payload.counts, pruned: extra.length };
