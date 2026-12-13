@@ -8,6 +8,10 @@ dist/
 .server.log
 .server.pid
 data/
+# Ignore all backups except CI-safe fixture
+backups/*
+!backups/apc-ob-production-ci-fixture/
+!backups/apc-ob-production-ci-fixture/**
 .auth-secret
 .demo-reset-token
 .demo-reset-token-production
