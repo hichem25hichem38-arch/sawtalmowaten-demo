@@ -1,0 +1,17 @@
+{
+  "source": "apc-ob-production-ci-fixture",
+  "exportedAt": "2026-12-13T17:00:00.000Z",
+  "rev": 1,
+  "counts": {
+    "complaints": 0,
+    "citizens": 0,
+    "notifications": 0,
+    "audit": 0
+  },
+  "includesAccounts": false,
+  "note": "CI-safe fixture: sanitized empty data, no personal data, no accounts.",
+  "createdAt": "2026-12-13T17:00:00.000Z",
+  "checksums": {
+    "database-export.json": "sha256:d8ec6713bf0367ae48d46239fb03cb1ad1fd99323ec9ac7d07a34e31b077b466"
+  }
+}

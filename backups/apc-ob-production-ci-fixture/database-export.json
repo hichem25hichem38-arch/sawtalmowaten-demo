@@ -1,0 +1,15 @@
+{
+  "rev": 1,
+  "counts": {
+    "complaints": 0,
+    "citizens": 0,
+    "notifications": 0,
+    "audit": 0
+  },
+  "collections": {
+    "complaints": [],
+    "citizens": [],
+    "notifications": [],
+    "audit": []
+  }
+}
