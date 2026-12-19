@@ -18,7 +18,13 @@ const { DEFAULT_DISTRICTS, MAX_COMPLAINTS_PER_YEAR: MAX_COMPLAINTS_PER_YEAR_DEFA
 const ROOT = __dirname;
 const REQUESTED_PORT = Number(process.env.PORT);
 const PORT = Number.isInteger(REQUESTED_PORT) && REQUESTED_PORT > 0 ? REQUESTED_PORT : 8080;
-const HOST = process.env.HOST || '0.0.0.0';
+const DEFAULT_HOST = '127.0.0.1';
+const requestedHost = String(process.env.HOST || '').trim();
+const productionLocal = String(process.env.NODE_ENV || '').toLowerCase() === 'production';
+if (productionLocal && requestedHost && requestedHost !== DEFAULT_HOST) {
+  throw new Error('Production local server must listen only on 127.0.0.1');
+}
+const HOST = productionLocal ? DEFAULT_HOST : (requestedHost || DEFAULT_HOST);
 const DATA_DIR = path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const MAX_BODY = 30 * 1024 * 1024;
@@ -35,7 +41,7 @@ const COLLECTIONS = ['complaints', 'citizens', 'users', 'audit', 'notifications'
    يجعل data/db.json نسخة متزامنة مع قاعدة D1 السحابية:
    يسحب كل ما هو أحدث من السحابة ويرفع كل ما هو أحدث محليًا.
    تعطيله: CLOUD_SYNC=0   |   تغيير الهدف: CLOUD_BASE=... */
-const CLOUD_BASE = (process.env.CLOUD_BASE || 'https://site-bl9nip.freebuff.site').replace(/\/+$/, '');
+const CLOUD_BASE = (process.env.CLOUD_BASE || 'https://site-skeo79.freebuff.site').replace(/\/+$/, '');
 const CLOUD_ENABLED = process.env.CLOUD_SYNC !== '0';
 const CLOUD_USER = process.env.SAWT_USER || 'admin';
 const CLOUD_PASS = process.env.SAWT_PASS || '123456';
@@ -525,6 +531,7 @@ function readBody(req) {
 function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
   if (rel === '/' || rel === '') rel = '/index.html';
+  if (rel === '/citizen' || rel === '/employee' || rel === '/guide') rel = rel + '.html';
 
   const normalized = rel.replace(/\\/g, '/');
   if (BLOCKED.some((p) => normalized.startsWith(p)) || BLOCKED_FILES.indexOf(normalized) !== -1) {
@@ -830,7 +837,10 @@ server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  ✅ خادم منصة الشكاوى يعمل');
   console.log('  ├─ محليًا     : http://localhost:' + PORT);
-  addresses.forEach((ip) => console.log('  ├─ الشبكة     : http://' + ip + ':' + PORT));
+  const localOnly = HOST === '127.0.0.1' || HOST === 'localhost' || HOST === '::1';
+  if (!localOnly) {
+    addresses.forEach((ip) => console.log('  ├─ الشبكة     : http://' + ip + ':' + PORT));
+  }
   console.log('  ├─ بوابة المواطن  : http://localhost:' + PORT + '/citizen.html');
   console.log('  ├─ بوابة الموظفين : http://localhost:' + PORT + '/employee.html');
   console.log('  ├─ قاعدة البيانات : ' + DB_FILE);

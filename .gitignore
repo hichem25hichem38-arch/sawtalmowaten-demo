@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Archive with encrypted accounts and backups; never commit
+sawt.zip
 *.realm
 *.realm.lock
 *.realm.management/
