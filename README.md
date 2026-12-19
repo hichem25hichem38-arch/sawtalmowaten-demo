@@ -63,7 +63,7 @@ npm run dist
 | متغير البيئة | الافتراضي | الوظيفة |
 | --- | --- | --- |
 | `CLOUD_SYNC` | `1` | `0` يعطّل الجسر ويُبقي العمل محليًا بالكامل |
-| `CLOUD_BASE` | `https://site-bl9nip.freebuff.site` | عنوان المنصة السحابية |
+| `CLOUD_BASE` | `https://site-skeo79.freebuff.site` | عنوان المنصة السحابية |
 | `SAWT_USER` / `SAWT_PASS` | `admin` / `123456` | حساب الخادم الذي يسجّل الدخول للمزامنة |
 | `CLOUD_INTERVAL` | `5000` | دور المزامنة بالمللي ثانية (أدنى قيمة 2000) |
 
@@ -326,8 +326,8 @@ TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... node scripts/test-telegram.js --send
 ```text
 1. console.cloud.google.com → APIs & Services → Credentials → Create credentials
    → OAuth client ID → Web application
-2. Authorized JavaScript origins:  https://site-bl9nip.freebuff.site
-                                  https://site-bl9nip-preview.freebuff.site
+2. Authorized JavaScript origins:  https://site-skeo79.freebuff.site
+                                  https://site-skeo79-preview.freebuff.site
                                   http://localhost:8787   (للتجربة المحلية)
 3. انسخ Client ID (ينتهي بـ .apps.googleusercontent.com) وضعه في:
    Sites → Secrets → الاسم: GOOGLE_CLIENT_ID

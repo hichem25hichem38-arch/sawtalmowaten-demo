@@ -9,18 +9,16 @@
 - حسابات: `Maire` (admin) — كلمة المرور في KeePassXC `كلمة سر دخول المدير`; إضافة 4 حسابات في `accounts-encrypted.json` (القيم غير معروضة).
 
 ### SAWT حالي
-- base: https://site-bl9nip.freebuff.site
-- citizen: https://site-bl9nip.freebuff.site/citizen
-- employee: https://site-bl9nip.freebuff.site/employee
-- حسابات بذرة: `mayor` / `123456`, `admin` / `123456`, `citizen` / `123456`
-- مدير حقيقي: `owner` (كلمة المرور غير معروضة)
-- اختبار: `real.citizen.test` / `secret123`
-
-### SAWT previous
 - base: https://site-skeo79.freebuff.site
 - citizen: https://site-skeo79.freebuff.site/citizen
 - employee: https://site-skeo79.freebuff.site/employee
 - حسابات: `mayor` / `123456`, `admin` / `123456`, `citizen` / `123456`, `owner` (كلمة المرور غير معروضة)
+
+### SAWT غير منشور (404)
+- base: https://site-bl9nip.freebuff.site
+- citizen: https://site-bl9nip.freebuff.site/citizen
+- employee: https://site-bl9nip.freebuff.site/employee
+- كان يعيد 404، لذلك نُقل `CLOUD_BASE` إلى site-skeo79.
 
 ## النسخة التجريبية (preview)
 - base: https://apc-ob-cb73pp-preview.freebuff.site
@@ -31,7 +29,7 @@
 ## ملاحظات
 - preview للاختبار/العرض فقط (3 طلبات/يوم، تجربة 5 أيام).
 - production APC-OB غير منشور (404) حتى اكتمال DR window.
-- previous = نشر أقدم؛ حالي = نشر أحدث (sameOrigin export، نسخ مشفر، Maire).
+- site-skeo79 هو الحالي العامل؛ site-bl9nip غير منشور (404).
 
 ## محلي
 - base: http://localhost:8787
