@@ -16,6 +16,26 @@ const os = require('os');
 const { DEFAULT_DISTRICTS, MAX_COMPLAINTS_PER_YEAR: MAX_COMPLAINTS_PER_YEAR_DEFAULT, complaintYearOf, cleanDistricts, planDistrictChanges, districtRenameFor } = require('./workers/api.js');
 
 const ROOT = __dirname;
+
+// قراءة المتغيرات من ملف .env المحلي (مستبعد من Git) دون تجاوز المتغيرات الموجودة في البيئة
+function loadDotEnv(file) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''); } catch (error) { return; }
+  text.split(/\r?\n/).forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const match = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(trimmed);
+    if (!match) return;
+    const key = match[1];
+    let value = match[2].trim();
+    const quoted = /^(['"])(.*?)\1(?:\s+#.*)?$/.exec(value);
+    if (quoted) value = quoted[2];
+    else value = value.replace(/\s+#.*$/, '').trim();
+    if (process.env[key] === undefined) process.env[key] = value;
+  });
+}
+loadDotEnv(path.join(ROOT, '.env'));
+
 const REQUESTED_PORT = Number(process.env.PORT);
 const PORT = Number.isInteger(REQUESTED_PORT) && REQUESTED_PORT > 0 ? REQUESTED_PORT : 8080;
 const DEFAULT_HOST = '127.0.0.1';
